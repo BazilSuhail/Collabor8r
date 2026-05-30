@@ -164,7 +164,6 @@ import {
   LuWallet,
   LuWandSparkles,
   LuWebhook,
-  LuWifiOff,
   LuWorkflow,
   LuX,
   LuZap
@@ -353,7 +352,6 @@ const GLYPHS = {
   login: LuLogIn,
   eyeOff: LuEyeOff,
   alert: LuCircleAlert,
-  offline: LuWifiOff,
   points: LuHash,
   github: LuGithub,
   gitlab: LuGitlab,

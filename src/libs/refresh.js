@@ -4,7 +4,16 @@ import axios from 'axios';
 import { decodeExp } from '../utils/jwt.js';
 import { clearTokens, getAccessToken, onAccessChange, setAccessToken } from './tokenStore.js';
 
-export const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
+// A production build must not silently talk to localhost: fail loudly when VITE_API_URL is unset.
+const failMissingApiUrl = () => {
+  const message = 'VITE_API_URL is not set for this build, so the app cannot reach its API.';
+  console.error(message);
+  document.body.prepend(Object.assign(document.createElement('div'), { textContent: message, style: 'padding:12px;background:#b91c1c;color:#fff;font:14px sans-serif' }));
+  throw new Error(message);
+};
+
+export const API_BASE =
+  import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? failMissingApiUrl() : 'http://localhost:4000/api');
 
 const LEAD_MS = 60 * 1000;
 const MIN_DELAY_MS = 30 * 1000;

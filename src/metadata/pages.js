@@ -26,6 +26,7 @@ export const PAGES = {
   pipeline: { title: "Board", crumb: "Board" },
   backlog: { title: "Backlog", crumb: "Backlog" },
   releases: { title: "Releases", crumb: "Releases" },
+  announcements: { title: "Announcements", crumb: "Announcements" },
   timesheet: { title: "Timesheet", crumb: "Timesheet" },
   wiki: { title: "Wiki", crumb: "Wiki" },
   "wiki-detail": { title: "Wiki page", crumb: "Wiki" },

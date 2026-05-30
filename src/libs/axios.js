@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { OFFLINE_MESSAGE, toApiError } from './apiError.js';
+import { toApiError } from './apiError.js';
 import { API_BASE, isExcludedPath, refreshTokens } from './refresh.js';
 import { getAccessToken } from './tokenStore.js';
 
@@ -52,7 +52,6 @@ api.interceptors.response.use(
           if (refreshError.reason === 'expired') notify('error', 'lock', 'Your session ended. Sign in again.');
           throw toApiError(error);
         }
-        if (!refreshError.response) notify('error', 'offline', OFFLINE_MESSAGE);
         throw toApiError(refreshError);
       }
       config.headers.Authorization = `Bearer ${token}`;
@@ -61,14 +60,14 @@ api.interceptors.response.use(
 
     const apiError = toApiError(error);
     if (!error.response) {
-      notify('error', 'offline', OFFLINE_MESSAGE);
+      // no toast: network failures are surfaced by the caller
     } else if (status === 503 && url.includes('/ai/')) {
       if (!aiNoticeShown) {
         aiNoticeShown = true;
         notify('info', 'info', 'AI is not configured on this server.');
       }
     } else if (status >= 500) {
-      notify('error', 'offline', OFFLINE_MESSAGE);
+      notify('error', 'alert', 'Something went wrong');
     } else if (status === 413) {
       notify('error', 'alert', 'That is too large');
     } else if (status === 429 && !AUTH_FORM.test(url)) {

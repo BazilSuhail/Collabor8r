@@ -242,7 +242,7 @@ export function flip(root, mutate) {
         y: 0,
         duration: scaled(0.55),
         ease: "power3.inOut",
-        clearProps: "transform",
+        clearProps: gsap.getProperty(el, "scale") === 1 ? "transform" : "",
       },
     );
   });

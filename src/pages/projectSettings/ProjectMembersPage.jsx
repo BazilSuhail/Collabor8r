@@ -24,6 +24,7 @@ import {
   addProjectMember,
   removeProjectMember,
   revokeProjectInvite,
+  setProjectManager,
   updateProjectMember,
 } from "../../libs/api/projects.js";
 import { searchUsers } from "../../libs/api/users.js";
@@ -93,6 +94,22 @@ export default function ProjectMembersPage() {
   }
   };
 
+  const changeManager = async (row, value) => {
+  try {
+  await setProjectManager(projectId, row.userId, value || null);
+  toast.success("Manager updated");
+  members.reload();
+  } catch (err) {
+  if (err?.status === 409 || err?.status === 422) toast.error(err.message);
+  }
+  };
+
+  // Every other loaded member can be picked as manager.
+  const managerOptions = (row) => [
+  { value: "", label: "No manager" },
+  ...members.items.filter((m) => m.userId !== row.userId).map((m) => ({ value: m.userId, label: m.userName || "Member" })),
+  ];
+
   // The server keeps only a hash of each invite token, so a link cannot be shown again.
   // Resend revokes the pending invite and creates a fresh one, then shows its new link.
   const resendInvite = async (row) => {
@@ -141,6 +158,7 @@ export default function ProjectMembersPage() {
   <span className="grid min-w-0">
   <span className="font-semibold text-text truncate">{row.userName || "Member"}</span>
   {row.userTitle ? <span className="text-muted text-[12.5px] truncate">{row.userTitle}</span> : null}
+  <span className="text-muted text-[12.5px] truncate">{row.managerId ? `Reports to ${row.managerName || "member"}` : "Reports to nobody"}</span>
   </span>
   </span>
   ),
@@ -163,6 +181,25 @@ export default function ProjectMembersPage() {
   <Badge>{roleLabel(memberRoleValue(row))}</Badge>
   ),
   },
+  ...(canMembers
+  ? [
+  {
+  key: "manager",
+  label: "Manager",
+  render: (row) => (
+  <div className="min-w-[160px]">
+  <Select
+  hideLabel
+  label={`Manager for ${row.userName || "member"}`}
+  value={row.managerId ?? ""}
+  options={managerOptions(row)}
+  onChange={(value) => changeManager(row, value)}
+  />
+  </div>
+  ),
+  },
+  ]
+  : []),
   {
   key: "joined",
   label: "Joined",

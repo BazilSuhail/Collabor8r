@@ -43,7 +43,7 @@ export default function ActivityDrawer({ open, onClose, pid }) {
   } else if (items.length === 0) {
     body = <EmptyState icon="history" title="No activity yet" text="Changes in this project will show up here." />;
   } else {
-    body = <ActivityList items={items} />;
+    body = <ActivityList items={items} pid={pid} />;
   }
 
   return (

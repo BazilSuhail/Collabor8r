@@ -1,12 +1,14 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AuthLayout from "../components/layout/AuthLayout.jsx";
+import { LOGIN_HERO, REGISTER_HERO } from "../components/auth/AuthHero.jsx";
 import Layout from "../components/layout/Layout.jsx";
 import Page from "../components/layout/Page.jsx";
 import Spinner from "../components/ui/Spinner.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import RequireAuth from "./RequireAuth.jsx";
 import RequireProject from "./RequireProject.jsx";
+import RootRedirect from "./RootRedirect.jsx";
 import calendarCss from "../styles/calendar.css?url";
 import pipelineCss from "../styles/pipeline.css?url";
 
@@ -34,6 +36,7 @@ const IssueDetailPage = lazy(() => import("../pages/issues/IssueDetailPage.jsx")
 const BoardPage = lazy(() => import("../pages/board/BoardPage.jsx"));
 const BacklogPage = lazy(() => import("../pages/backlog/BacklogPage.jsx"));
 const ReleasesPage = lazy(() => import("../pages/releases/ReleasesPage.jsx"));
+const AnnouncementsPage = lazy(() => import("../pages/announcements/AnnouncementsPage.jsx"));
 const TimesheetPage = lazy(() => import("../pages/timesheet/TimesheetPage.jsx"));
 const WikiPage = lazy(() => import("../pages/wiki/WikiPage.jsx"));
 const WikiDetailPage = lazy(() => import("../pages/wiki/WikiDetailPage.jsx"));
@@ -85,9 +88,11 @@ export default function AppRoutes() {
   return (
     <Suspense fallback={<Spinner size="lg" />}>
       <Routes>
+        <Route index element={<RootRedirect />} />
+
+        <Route path="login" element={<AuthLayout hero={LOGIN_HERO}><Page name="login"><LoginPage /></Page></AuthLayout>} />
+        <Route path="register" element={<AuthLayout hero={REGISTER_HERO}><Page name="register"><RegisterPage /></Page></AuthLayout>} />
         <Route element={<AuthLayout />}>
-          <Route path="login" element={<Page name="login"><LoginPage /></Page>} />
-          <Route path="register" element={<Page name="register"><RegisterPage /></Page>} />
           <Route path="f/:publicKey" element={<Page name="public-form"><PublicFormPage /></Page>} />
         </Route>
 
@@ -98,8 +103,7 @@ export default function AppRoutes() {
           </Route>
 
           <Route element={<Layout />}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<Page name="dashboard"><DashboardPage /></Page>} />
+              <Route path="dashboard" element={<Page name="dashboard"><DashboardPage /></Page>} />
             <Route path="my-work" element={<Page name="my-work"><MyWorkPage /></Page>} />
             <Route path="board" element={<Page name="board-hub"><BoardHubPage /></Page>} />
             <Route path="calendar" element={<Page name="calendar" css={calendarCss}><CalendarPage /></Page>} />
@@ -128,6 +132,7 @@ export default function AppRoutes() {
               <Route path="board/:boardId?" element={<Page name="pipeline" css={pipelineCss}><BoardPage /></Page>} />
               <Route path="backlog" element={<Page name="backlog"><BacklogPage /></Page>} />
               <Route path="releases" element={<Page name="releases"><ReleasesPage /></Page>} />
+              <Route path="announcements" element={<Page name="announcements"><AnnouncementsPage /></Page>} />
               <Route path="timesheet" element={<Page name="timesheet"><TimesheetPage /></Page>} />
               <Route path="wiki" element={<Page name="wiki"><WikiPage /></Page>} />
               <Route path="wiki/new" element={<Page name="wiki-editor"><WikiEditorPage /></Page>} />

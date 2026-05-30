@@ -1,5 +1,5 @@
 // feat(pages/projectSettings/RolesPage): view the project permission matrix and create, edit or delete custom roles.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageHead from "../../components/layout/PageHead.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Button from "../../components/ui/Button.jsx";
@@ -15,11 +15,33 @@ import { emptyCopy } from "../../metadata/empty.js";
 import { createRole, deleteRole, listRoles, updateRole } from "../../libs/api/projects.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
+import { PERMISSION_GROUPS } from "../../utils/permissionGroups.js";
 import { useResource } from "../../utils/useResource.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 import RoleMatrix from "./components/RoleMatrix.jsx";
 
 const blankDraft = { name: "", description: "", permissions: [] };
+
+// Group "Select all" box: shows an indeterminate state when only some of the group's keys are picked.
+function SelectAll({ checked, partial, onChange, label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = partial;
+  }, [partial]);
+  return (
+    <label className="flex cursor-pointer items-center gap-[6px] text-[12.5px] font-normal text-muted">
+      <input
+        ref={ref}
+        type="checkbox"
+        className="h-[16px] w-[16px] shrink-0 accent-[color:var(--ember)]"
+        checked={checked}
+        onChange={onChange}
+        aria-label={`Select all ${label}`}
+      />
+      Select all
+    </label>
+  );
+}
 
 export default function RolesPage() {
   const { projectId, status, can } = useProject();
@@ -39,7 +61,6 @@ export default function RolesPage() {
 
   const roles = useResource(() => listRoles(projectId, { limit: 100 }), [projectId]);
   const rows = roles.data ?? [];
-  const permissionUnion = [...new Set(rows.flatMap((r) => r.permissions ?? []))].sort();
 
   // editor: null when closed, otherwise { mode: "create" | "edit", role? }.
   const [editor, setEditor] = useState(null);
@@ -71,6 +92,19 @@ export default function RolesPage() {
   ? d.permissions.filter((p) => p !== permission)
   : [...d.permissions, permission],
   }));
+  };
+
+  // Adds every key in the group, or removes them all when the group is already full. Keys outside the catalogue are kept.
+  const toggleGroup = (keys) => {
+  setDraft((d) => {
+  const full = keys.every((k) => d.permissions.includes(k));
+  return {
+  ...d,
+  permissions: full
+  ? d.permissions.filter((p) => !keys.includes(p))
+  : [...d.permissions, ...keys.filter((k) => !d.permissions.includes(k))],
+  };
+  });
   };
 
   const save = async (e) => {
@@ -134,7 +168,7 @@ export default function RolesPage() {
   />
   <ProjectSettingsNav active="roles" />
 
-  <section className="card p-[22px]" aria-label="Permission matrix">
+  <section className={rows.length && roles.status === "success" ? "min-w-0" : "card p-[22px]"} aria-label="Permission matrix">
   {roles.status === "loading" ? (
   <Skeleton variant="rows" count={6} cols={4} />
   ) : roles.status === "error" ? (
@@ -199,27 +233,44 @@ export default function RolesPage() {
   error={fieldErrors.description}
   hint="Optional. Explain what this role is for."
   />
-  <fieldset className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[4px] w1000:grid-cols-1" disabled={editingSystem}>
-  <legend className="col-span-full mb-[6px] flex items-center gap-[8px] text-[13px] font-semibold text-text">
+  <fieldset className="grid min-w-0 gap-[18px]" disabled={editingSystem}>
+  <legend className="mb-[2px] flex items-center gap-[8px] text-[13px] font-semibold text-text">
   <Icon name="shield" cls="text-muted" />
   Permissions
   </legend>
-  {permissionUnion.length === 0 ? (
-  <p className="col-span-full text-muted text-[13.5px]">No permissions to choose from yet.</p>
-  ) : null}
-  {permissionUnion.map((permission) => (
-  <label key={permission} className="flex min-w-0 items-center gap-[10px] py-[6px] text-[14px] text-text">
+  {PERMISSION_GROUPS.map((group) => {
+  const keys = group.items.map((item) => item.key);
+  const picked = keys.filter((key) => draft.permissions.includes(key)).length;
+  return (
+  <fieldset key={group.id} className="grid min-w-0 gap-[2px]">
+  <legend className="mb-[2px] flex w-full flex-wrap items-center justify-between gap-x-[12px] gap-y-[4px] border-b border-line pb-[6px] text-[13px] font-semibold text-text">
+  <span>
+  {group.title} <span className="font-normal text-muted">{picked} of {keys.length}</span>
+  </span>
+  <SelectAll
+  label={group.title}
+  checked={picked === keys.length}
+  partial={picked > 0 && picked < keys.length}
+  onChange={() => toggleGroup(keys)}
+  />
+  </legend>
+  {group.items.map((item) => (
+  <label key={item.key} title={item.key} className="flex min-w-0 cursor-pointer items-start gap-[10px] py-[6px]">
   <input
   type="checkbox"
-  className="h-[16px] w-[16px] shrink-0 accent-[color:var(--ember)]"
-  checked={draft.permissions.includes(permission)}
-  onChange={() => togglePermission(permission)}
+  className="mt-[3px] h-[16px] w-[16px] shrink-0 accent-[color:var(--ember)]"
+  checked={draft.permissions.includes(item.key)}
+  onChange={() => togglePermission(item.key)}
   />
-  <span className="truncate font-semibold" title={permission}>
-  {permission}
+  <span className="grid min-w-0 gap-[2px]">
+  <span className="text-[14px] font-semibold text-text">{item.label}</span>
+  <span className="text-[12.5px] text-muted">{item.description}</span>
   </span>
   </label>
   ))}
+  </fieldset>
+  );
+  })}
   </fieldset>
   {fieldErrors.permissions ? (
   <p role="alert" className="text-bad text-[13px] font-semibold">

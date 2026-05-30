@@ -16,6 +16,7 @@ export const listProjectMembers = (pid, params) => api.get(`${P(pid)}/members`, 
 export const addProjectMember = (pid, body) => api.post(`${P(pid)}/members`, body);
 export const updateProjectMember = (pid, userId, body) =>
   api.patch(`${P(pid)}/members/${userId}`, body);
+export const setProjectManager = (pid, userId, managerId) => api.patch(`${P(pid)}/members/${userId}/manager`, { managerId });
 export const removeProjectMember = (pid, userId) => api.delete(`${P(pid)}/members/${userId}`);
 
 export const listProjectInvites = (pid, params) => api.get(`${P(pid)}/invites`, { params });
@@ -37,4 +38,5 @@ export const updateRole = (pid, roleId, body) => api.patch(`${P(pid)}/roles/${ro
 export const deleteRole = (pid, roleId) => api.delete(`${P(pid)}/roles/${roleId}`);
 
 export const listActivity = (pid, params) => api.get(`${P(pid)}/activity`, { params });
+export const getOverview = (pid, params) => api.get(`${P(pid)}/overview`, { params });
 export const listProjectAudit = (pid, params) => api.get(`${P(pid)}/audit`, { params });

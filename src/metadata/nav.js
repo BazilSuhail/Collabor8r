@@ -17,6 +17,7 @@ export const PROJECT_NAV = [
   { id: "board", label: "Board", icon: "kanban", to: (pid) => paths.board(pid), requires: "viewer" },
   { id: "backlog", label: "Backlog", icon: "backlog", to: (pid) => paths.backlog(pid), requires: "viewer" },
   { id: "releases", label: "Releases", icon: "release", to: (pid) => paths.releases(pid), requires: "viewer" },
+  { id: "announcements", label: "Announcements", icon: "bell", to: (pid) => paths.announcements(pid), requires: "viewer" },
   { id: "timesheet", label: "Timesheet", icon: "timesheet", to: (pid) => paths.timesheet(pid), requires: "viewer" },
   { id: "wiki", label: "Wiki", icon: "wiki", to: (pid) => paths.wiki(pid), requires: "viewer" },
   { id: "reports", label: "Reports", icon: "analytics", to: (pid) => paths.reports(pid), requires: "viewer" },

@@ -6,7 +6,7 @@ import { Icon } from "../ui/Icon.jsx";
 import Skeleton from "../ui/Skeleton.jsx";
 
 const GRID =
-  "grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[var(--gap)] w1100:grid-cols-[repeat(2,minmax(0,1fr))] w560:grid-cols-[minmax(0,1fr)]";
+  "grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[var(--gap)] w1100:grid-cols-[repeat(2,minmax(0,1fr))] w560:grid-cols-[repeat(2,minmax(0,1fr))]";
 
 // Numeric values are written by countUp (F.12). The node has no React children,
 // so React never touches the text that countUp writes.

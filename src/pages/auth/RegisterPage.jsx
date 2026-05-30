@@ -6,7 +6,6 @@ import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import Button from "../../components/ui/Button.jsx";
 import Input from "../../components/ui/Input.jsx";
-import Illustration from "../../components/ui/Illustration.jsx";
 import { Icon } from "../../components/ui/Icon.jsx";
 
 export default function RegisterPage() {
@@ -67,7 +66,6 @@ export default function RegisterPage() {
 
   return (
     <div className="grid gap-[18px]">
-      <Illustration name="auth" className="mx-auto w-[180px] w1000:hidden" />
 
       <header data-enter className="grid gap-[10px]">
         <span className="grid place-items-center flex-none w-[34px] h-[34px] rounded-ctl bg-well text-muted">

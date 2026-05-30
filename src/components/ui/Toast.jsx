@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { gsap, prefersReduced, scaled } from "../../utils/motion.js";
 import { cn } from "../../utils/cn.js";
 import Button from "./Button.jsx";
-import { Icon } from "./Icon.jsx";
+import { LuCircleCheck, LuCircleAlert, LuTriangleAlert, LuInfo, LuLock } from "react-icons/lu";
 
 const CHIP = {
   success: "bg-spruce text-[color:var(--on-spruce)]",
@@ -12,11 +12,12 @@ const CHIP = {
   info: "bg-iris text-[color:var(--on-iris)]",
 };
 const TYPE_ICON = {
-  success: "check",
-  error: "alert",
-  warning: "flag",
-  info: "info",
+  success: LuCircleCheck,
+  error: LuCircleAlert,
+  warning: LuTriangleAlert,
+  info: LuInfo,
 };
+const KIND_ICON = { lock: LuLock };
 
 const depthOpacity = (depth) => 1 - 0.12 * depth;
 const depthScale = (depth) => 1 - 0.03 * depth;
@@ -35,15 +36,15 @@ export function ToastItem({ item, depth, onDismiss, onGone }) {
   if (!el) return;
   const d = depthRef.current;
   if (prefersReduced()) {
-  gsap.set(el, { opacity: depthOpacity(d), y: 0, scale: depthScale(d) });
+  gsap.set(el, { opacity: depthOpacity(d), x: 0, scale: depthScale(d) });
   return;
   }
   gsap.fromTo(
   el,
-  { opacity: 0, y: 18, scale: 0.96 },
+  { opacity: 0, x: 24, scale: 0.96 },
   {
   opacity: depthOpacity(d),
-  y: 0,
+  x: 0,
   scale: depthScale(d),
   duration: scaled(0.45),
   ease: "back.out(1.8)",
@@ -77,7 +78,7 @@ export function ToastItem({ item, depth, onDismiss, onGone }) {
   gsap.killTweensOf(el);
   gsap.to(el, {
   opacity: 0,
-  y: 10,
+  x: 24,
   duration: scaled(0.3),
   ease: "power2.in",
   overwrite: "auto",
@@ -87,6 +88,7 @@ export function ToastItem({ item, depth, onDismiss, onGone }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.leaving]);
 
+  const ToastIcon = KIND_ICON[item.icon] ?? TYPE_ICON[item.type];
   return (
   <div
   ref={ref}
@@ -97,10 +99,10 @@ export function ToastItem({ item, depth, onDismiss, onGone }) {
   e.stopPropagation();
   onDismiss(item.id, { restore: true });
   }}
-  className="pointer-events-auto flex items-center gap-[10px] pt-[10px] pr-[12px] pb-[10px] pl-[14px] rounded-[14px] bg-ink text-on-ink shadow-[var(--shadow-pop)] text-[13.5px] font-semibold  outline-none focus-visible:shadow-[0_0_0_3px_var(--ember-soft)]"
+  className="origin-top-right pointer-events-auto flex items-center gap-[10px] pt-[10px] pr-[12px] pb-[10px] pl-[14px] rounded-[14px] bg-ink text-on-ink shadow-[var(--shadow-pop)] text-[13.5px] font-semibold  outline-none focus-visible:shadow-[0_0_0_3px_var(--ember-soft)]"
   >
   <span className={cn("grid place-items-center w-[18px] h-[18px] rounded-full shrink-0", CHIP[item.type])}>
-  <Icon name={item.icon ?? TYPE_ICON[item.type]} cls="w-[12px] h-[12px]" />
+  <ToastIcon className="w-[12px] h-[12px]" aria-hidden="true" />
   </span>
   <span className="min-w-0 flex-1">{item.message}</span>
   {item.action ? (
@@ -161,7 +163,7 @@ export function ToastViewport({
   onBlur={(e) => {
   if (!e.currentTarget.contains(e.relatedTarget)) onFocusChange(false);
   }}
-  className="fixed left-0 right-0 mx-auto bottom-[24px] w760:bottom-[calc(86px_+_env(safe-area-inset-bottom))] z-[95] flex flex-col items-center gap-[8px] pointer-events-none w-fit "
+  className="fixed top-[calc(80px_+_env(safe-area-inset-top))] right-[calc(16px_+_env(safe-area-inset-right))] z-[95] flex flex-col-reverse items-end gap-[8px] pointer-events-none w-fit max-w-[calc(100vw_-_32px)]"
   >
   {items.map((item) => {
   const idx = live.indexOf(item);

@@ -29,6 +29,7 @@ export const paths = {
   board: (pid, boardId) => (boardId ? `/p/${seg(pid)}/board/${seg(boardId)}` : `/p/${seg(pid)}/board`),
   backlog: (pid) => `/p/${seg(pid)}/backlog`,
   releases: (pid) => `/p/${seg(pid)}/releases`,
+  announcements: (pid) => `/p/${seg(pid)}/announcements`,
   timesheet: (pid) => `/p/${seg(pid)}/timesheet`,
   wiki: (pid) => `/p/${seg(pid)}/wiki`,
   wikiNew: (pid) => `/p/${seg(pid)}/wiki/new`,
