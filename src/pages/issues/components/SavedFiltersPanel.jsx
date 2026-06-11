@@ -6,8 +6,8 @@ import EmptyState from "../../../components/ui/EmptyState.jsx";
 import FormModal from "../../../components/ui/FormModal.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import SideModal from "../../../components/ui/SideModal.jsx";
-import { useProject } from "../../../context/ProjectContext.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useProject } from "../../../stores/projectStore.js";
+import { useToast } from "../../../stores/toastStore.js";
 import { createSavedFilter, deleteSavedFilter, listSavedFilters } from "../../../libs/api/issues.js";
 import { useResource } from "../../../hooks/useResource.js";
 

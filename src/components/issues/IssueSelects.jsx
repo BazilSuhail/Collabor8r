@@ -12,7 +12,7 @@ const statusKey = (status) => status?.id ?? status?.key ?? null;
 const EMPTY = Object.freeze({ statuses: [], types: [], priorities: [], labels: [] });
 
 // Loads the project-level choices an issue form needs (live statuses, types, priorities, labels).
-// Self-contained so the modals can open from pages outside ProjectProvider (for example Dashboard).
+// Self-contained so the modals can open from pages outside ProjectStoreProvider (for example Dashboard).
 export function useIssueOptions(projectId, enabled = true) {
   const res = useResource(async () => {
     if (!enabled || !projectId) return { data: EMPTY, meta: null };

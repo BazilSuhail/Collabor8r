@@ -3,7 +3,7 @@ import Button from "../ui/Button.jsx";
 import DraftPreview from "./DraftPreview.jsx";
 import { createDraft } from "../../libs/api/ai.js";
 import { useMutation } from "../../hooks/useMutation.js";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 
 // Set when the server answers 503 in this page session. Every AI button then hides.
 let aiUnavailable = false;

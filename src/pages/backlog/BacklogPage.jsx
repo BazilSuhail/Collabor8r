@@ -9,9 +9,9 @@ import Dropdown from "../../components/ui/Dropdown.jsx";
 import SplitTitle from "../../components/SplitTitle.jsx";
 // CONTRACT-GAP: SprintFormModal is owned by H07. Props assumed { open, onClose, projectId, boardId, sprint, onSaved }.
 import SprintFormModal from "../../components/sprints/SprintFormModal.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
-import { useShell } from "../../context/ShellContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
+import { useShell } from "../../stores/shellStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import { deleteSprint, getBacklog, listBoards, listSprints, rankIssue, startSprint } from "../../libs/api/boards.js";
 import { listIssues } from "../../libs/api/issues.js";
 import { emptyCopy } from "../../metadata/empty.js";

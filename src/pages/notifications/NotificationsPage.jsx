@@ -5,8 +5,8 @@ import { listOrgProjects, listPersonalProjects } from "../../libs/api/projects.j
 import { usePaged } from "../../hooks/usePaged.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useMutation } from "../../hooks/useMutation.js";
-import { useShell } from "../../context/ShellContext.jsx";
-import { useOrg } from "../../context/OrgContext.jsx";
+import { useShell } from "../../stores/shellStore.js";
+import { useOrg } from "../../stores/orgStore.js";
 import { useViewEntry, useEntry, fadeUp } from "../../utils/motion.js";
 import { relativeTime } from "../../utils/format.js";
 import { emptyCopy } from "../../metadata/empty.js";

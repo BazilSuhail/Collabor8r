@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ShellProvider, useShell } from "../../context/ShellContext.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import { useOrg } from "../../context/OrgContext.jsx";
+import { useShell, useShellStore } from "../../stores/shellStore.js";
+import { useAuth } from "../../stores/authStore.js";
+import { useOrg } from "../../stores/orgStore.js";
 import { registerModalHooks } from "../ui/Modal.jsx";
 import { getPopLayer } from "../ui/Dropdown.jsx";
 import { useUiStore, resolveTheme } from "../../stores/uiStore.js";
@@ -83,7 +83,7 @@ const readRememberedProject = () => {
   }
 };
 
-// Same rules as ProjectContext.resolveRole, using the member list loaded here.
+// Same rules as resolveRole in stores/projectStore.js, using the member list loaded here.
 const projectRoleFor = (project, members, userId, orgRole, membersDenied = false) => {
   if (!project || !userId) return null;
   const served = project.myAccess?.role;
@@ -139,6 +139,12 @@ function ShellBody() {
   const signedIn = authStatus === "authenticated";
   const { setOpen, show } = drawer;
 
+  // The shell store polls unread only while told the user is signed in; stop polling when the shell unmounts.
+  useEffect(() => {
+    useShellStore.getState().setSignedIn(signedIn);
+  }, [signedIn]);
+  useEffect(() => () => useShellStore.getState().setSignedIn(false), []);
+
   // The project in the URL, else the one remembered last. A project that fails to load is treated as none.
   const [remembered] = useState(readRememberedProject);
   const pid = projectIdFromPath(pathname) ?? remembered;
@@ -181,7 +187,7 @@ function ShellBody() {
   const view = viewFor(pathname);
   const crumb = view ? pageMeta(view).crumb : "";
 
-  // ShellContext returns a new setter on every drawer change, so the effects below read it through a ref
+  // The drawer setter can change identity on every drawer change, so the effects below read it through a ref
   // and depend only on their real triggers. Otherwise closing the drawer would re-run them forever.
   const setOpenRef = useRef(setOpen);
   setOpenRef.current = setOpen;
@@ -371,11 +377,7 @@ function ShellBody() {
   );
 }
 
-// Signed-in shell. ShellProvider holds the drawer, Finder, create-issue and unread state.
+// Signed-in shell. The shell store holds the drawer, Finder, create-issue and unread state.
 export default function Layout() {
-  return (
-    <ShellProvider>
-      <ShellBody />
-    </ShellProvider>
-  );
+  return <ShellBody />;
 }

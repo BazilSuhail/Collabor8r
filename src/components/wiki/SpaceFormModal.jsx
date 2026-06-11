@@ -2,7 +2,7 @@ import FormModal from "../ui/FormModal.jsx";
 import Input from "../ui/Input.jsx";
 import Select from "../ui/Select.jsx";
 import { createSpace, updateSpace } from "../../libs/api/wiki.js";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 
 const VISIBILITY = [
   { value: "project", label: "Project members" },

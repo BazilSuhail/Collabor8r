@@ -1,7 +1,7 @@
 // feat(pages/automation/components/RuleRunModal): pick an issue and run an automation rule on it once.
 import FormModal from "../../../components/ui/FormModal.jsx";
 import Select from "../../../components/ui/Select.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { runRule } from "../../../libs/api/automation.js";
 import { listIssues } from "../../../libs/api/issues.js";
 

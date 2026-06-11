@@ -12,7 +12,7 @@ export const api = axios.create({
   withCredentials: true,
 });
 
-// ToastProvider registers the handler. It receives { type: 'error' | 'warning' | 'info', kind, message }.
+// The toast store registers the handler. It receives { type: 'error' | 'warning' | 'info', kind, message }.
 let errorToaster = () => {};
 
 export const setErrorToaster = (fn) => {

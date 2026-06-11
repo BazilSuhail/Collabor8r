@@ -5,7 +5,7 @@ import PageHead from "../../components/layout/PageHead.jsx";
 import Button from "../../components/ui/Button.jsx";
 import EmptyState from "../../components/ui/EmptyState.jsx";
 import SegmentedControl from "../../components/ui/SegmentedControl.jsx";
-import { useShell } from "../../context/ShellContext.jsx";
+import { useShell } from "../../stores/shellStore.js";
 import { listReleases, listSprints } from "../../libs/api/boards.js";
 import { myIssues } from "../../libs/api/myWork.js";
 import { cn } from "../../utils/cn.js";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ProjectProvider, useProject } from "../../context/ProjectContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { ProjectStoreProvider, useProject } from "../../stores/projectStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import { getIssue, transitionIssue, updateIssue } from "../../libs/api/issues.js";
 import { paths } from "../../utils/paths.js";
 import { useResource } from "../../hooks/useResource.js";
@@ -66,9 +66,9 @@ export default function IssueSideModal({ open, onClose, projectId, issueId, canE
 // passes canEdit from the shared permission helper. No role yet (loading or none) means read only.
 export function ProjectIssueSideModal(props) {
   return (
-    <ProjectProvider projectId={props.projectId}>
+    <ProjectStoreProvider projectId={props.projectId}>
       <RoleGatedModal {...props} />
-    </ProjectProvider>
+    </ProjectStoreProvider>
   );
 }
 

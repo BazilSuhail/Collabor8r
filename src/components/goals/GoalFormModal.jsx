@@ -2,7 +2,7 @@ import FormModal from "../ui/FormModal.jsx";
 import Input from "../ui/Input.jsx";
 import Select from "../ui/Select.jsx";
 import { createGoal, updateGoal } from "../../libs/api/reports.js";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 import { METRIC_LABEL } from "./GoalCard.jsx";
 
 const METRIC_OPTIONS = Object.entries(METRIC_LABEL).map(([value, label]) => ({ value, label }));

@@ -9,7 +9,7 @@ import Skeleton from "../../components/ui/Skeleton.jsx";
 import MarkdownView from "../../components/wiki/MarkdownView.jsx";
 import WikiHistoryDrawer from "../../components/wiki/WikiHistoryDrawer.jsx";
 import WikiList from "../../components/wiki/WikiList.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
 import { deletePage, getPage, listPages } from "../../libs/api/wiki.js";
 import { paths } from "../../utils/paths.js";
 import { relativeTime } from "../../utils/format.js";

@@ -11,7 +11,7 @@ import Switch from "../ui/Switch.jsx";
 import MarkdownView from "../wiki/MarkdownView.jsx";
 import { addComment, deleteComment, listComments, updateComment } from "../../libs/api/issues.js";
 import { searchUsers } from "../../libs/api/users.js";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { usePaged } from "../../hooks/usePaged.js";
 import { useMutation } from "../../hooks/useMutation.js";
 import { relativeTime } from "../../utils/format.js";

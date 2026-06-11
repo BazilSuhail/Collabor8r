@@ -3,7 +3,7 @@ import FormModal from "../../../components/ui/FormModal.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import Select from "../../../components/ui/Select.jsx";
 import Switch from "../../../components/ui/Switch.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { createWebhook, updateWebhook } from "../../../libs/api/automation.js";
 
 // Mirrors the server EVENT_TYPES list. Creating a webhook needs at least one event.

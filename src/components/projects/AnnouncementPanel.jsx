@@ -6,7 +6,7 @@ import EmptyState from "../ui/EmptyState.jsx";
 import Input from "../ui/Input.jsx";
 import SideModal from "../ui/SideModal.jsx";
 import Skeleton from "../ui/Skeleton.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { clearOverviewCache } from "../../pages/projects/ProjectOverviewPage.jsx";
 import { createAnnouncement, deleteAnnouncement, listAnnouncements } from "../../libs/api/announcements.js";
 import { listActivity } from "../../libs/api/projects.js";

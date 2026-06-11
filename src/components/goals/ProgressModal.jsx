@@ -1,7 +1,7 @@
 import FormModal from "../ui/FormModal.jsx";
 import Input from "../ui/Input.jsx";
 import { recordProgress } from "../../libs/api/reports.js";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 
 // Records the current value of a custom goal. Errors are thrown so FormModal can show them.
 export default function ProgressModal({ open, onClose, projectId, goal, onSaved }) {

@@ -1,6 +1,6 @@
 // feat(pages/notFound/NotFoundPage): show a friendly not-found state with a way back to the dashboard.
 import { Link } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import Button from "../../components/ui/Button.jsx";
 import EmptyState from "../../components/ui/EmptyState.jsx";

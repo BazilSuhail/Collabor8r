@@ -1,7 +1,7 @@
 // feat(pages/projectSettings/components/ProjectSettingsNav): switch between project settings sections, hiding the ones the role cannot open.
 import { useNavigate } from "react-router-dom";
 import SegmentedControl from "../../../components/ui/SegmentedControl.jsx";
-import { useProject } from "../../../context/ProjectContext.jsx";
+import { useProject } from "../../../stores/projectStore.js";
 import { paths } from "../../../utils/paths.js";
 
 const SECTIONS = [

@@ -21,8 +21,8 @@ import ApprovalsCard from "../../components/issues/ApprovalsCard.jsx"; // { proj
 import ExternalLinksCard from "../../components/issues/ExternalLinksCard.jsx"; // { projectId, issueId }
 import MarkdownEditor from "../../components/wiki/MarkdownEditor.jsx"; // { value, onChange }
 import MarkdownView from "../../components/wiki/MarkdownView.jsx"; // { text }
-import { useProject } from "../../context/ProjectContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import { listReleases, listSprints } from "../../libs/api/boards.js";
 import { deleteIssue, getIssueByKey, listChildren, listWorklogs, transitionIssue, updateIssue } from "../../libs/api/issues.js";
 import { searchUsers } from "../../libs/api/users.js";

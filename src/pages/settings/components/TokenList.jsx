@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { createToken, listTokens, revokeToken } from "../../../libs/api/users.js";
 import { useResource } from "../../../hooks/useResource.js";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { relativeTime } from "../../../utils/format.js";
 import { TOKEN_SCOPES } from "../../../metadata/settings.js";
 import Badge from "../../../components/ui/Badge.jsx";

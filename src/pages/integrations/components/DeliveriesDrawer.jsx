@@ -2,7 +2,7 @@
 import Badge from "../../../components/ui/Badge.jsx";
 import DataTable from "../../../components/ui/DataTable.jsx";
 import SideModal from "../../../components/ui/SideModal.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { listDeliveries, redeliver } from "../../../libs/api/automation.js";
 import { relativeTime } from "../../../utils/format.js";
 import { usePaged } from "../../../hooks/usePaged.js";

@@ -6,7 +6,7 @@ import { Icon } from "../../../components/ui/Icon.jsx";
 import Select from "../../../components/ui/Select.jsx";
 import SideModal from "../../../components/ui/SideModal.jsx";
 import Switch from "../../../components/ui/Switch.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { updateBoard } from "../../../libs/api/boards.js";
 
 const MAX_COLUMNS = 15;

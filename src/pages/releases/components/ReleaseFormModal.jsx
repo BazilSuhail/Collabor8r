@@ -1,5 +1,5 @@
 // feat(pages/releases/components/ReleaseFormModal): create or edit a release with its name, description and planned dates.
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { createRelease, updateRelease } from "../../../libs/api/boards.js";
 import FormModal from "../../../components/ui/FormModal.jsx";
 import Input from "../../../components/ui/Input.jsx";

@@ -1,4 +1,4 @@
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 import { createSprint, updateSprint } from "../../libs/api/boards.js";
 import FormModal from "../ui/FormModal.jsx";
 import Input from "../ui/Input.jsx";

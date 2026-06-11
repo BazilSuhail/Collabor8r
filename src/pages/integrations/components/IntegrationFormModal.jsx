@@ -1,7 +1,7 @@
 // feat(pages/integrations/components/IntegrationFormModal): configure a code, chat or import integration and connect it.
 import FormModal from "../../../components/ui/FormModal.jsx";
 import Input from "../../../components/ui/Input.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { connectIntegration, createIntegration, updateIntegration } from "../../../libs/api/automation.js";
 import { PROVIDER_BY_KEY } from "./IntegrationCard.jsx";
 

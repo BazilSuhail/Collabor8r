@@ -12,7 +12,7 @@ import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
 import SpaceFormModal from "../../components/wiki/SpaceFormModal.jsx";
 import WikiList from "../../components/wiki/WikiList.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
 import { deleteSpace, listPages, listSpaces } from "../../libs/api/wiki.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { paths } from "../../utils/paths.js";

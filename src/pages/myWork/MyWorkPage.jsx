@@ -12,7 +12,7 @@ import EmptyState from "../../components/ui/EmptyState.jsx";
 import { Icon } from "../../components/ui/Icon.jsx";
 import SegmentedControl from "../../components/ui/SegmentedControl.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 import { transitionIssue } from "../../libs/api/issues.js";
 import { myIssues, myWorklogs } from "../../libs/api/myWork.js";
 import { paths } from "../../utils/paths.js";

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { acceptProjectInvite } from "../../libs/api/projects.js";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 import { useViewEntry, fadeUp, scaled } from "../../utils/motion.js";
 import { paths } from "../../utils/paths.js";
 import Button from "../../components/ui/Button.jsx";

@@ -12,7 +12,7 @@ import Input from "../../components/ui/Input.jsx";
 import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
 import Switch from "../../components/ui/Switch.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
 import { createForm, getForm, updateForm } from "../../libs/api/forms.js";
 import { paths } from "../../utils/paths.js";
 import { bindLift, fadeUp, flip, useViewEntry } from "../../utils/motion.js";

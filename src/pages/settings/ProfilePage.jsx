@@ -1,7 +1,7 @@
 // feat(pages/settings/ProfilePage): let the user edit their name, job title, headline, avatar, timezone and locale.
 import { useEffect, useMemo, useState } from "react";
 import { getMe, updateMe } from "../../libs/api/users.js";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { useResource } from "../../hooks/useResource.js";
 import { useMutation } from "../../hooks/useMutation.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";

@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { acceptOrgInvite } from "../../libs/api/orgs.js";
-import { useOrg } from "../../context/OrgContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useOrg } from "../../stores/orgStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import { useViewEntry, fadeUp, scaled } from "../../utils/motion.js";
 import { paths } from "../../utils/paths.js";
 import Button from "../../components/ui/Button.jsx";

@@ -1,7 +1,7 @@
 // feat(pages/auth/RegisterPage): create an account and sign the new user straight in.
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import Button from "../../components/ui/Button.jsx";

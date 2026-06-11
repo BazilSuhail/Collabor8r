@@ -3,7 +3,7 @@ import FormModal from "../../../components/ui/FormModal.jsx";
 import { Icon } from "../../../components/ui/Icon.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import Select from "../../../components/ui/Select.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { createRisk, updateRisk } from "../../../libs/api/planning.js";
 
 const SCORE_OPTIONS = [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: String(n) }));

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import Dropdown from "../ui/Dropdown.jsx";
 import { Icon } from "../ui/Icon.jsx";
-import { useOrg } from "../../context/OrgContext.jsx";
+import { useOrg } from "../../stores/orgStore.js";
 import { paths } from "../../utils/paths.js";
 
 export const SWITCH_CLASS =

@@ -10,8 +10,8 @@ import NotificationList from "../../components/notifications/NotificationList.js
 import Button from "../../components/ui/Button.jsx";
 import EmptyState from "../../components/ui/EmptyState.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import { useShell } from "../../context/ShellContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
+import { useShell } from "../../stores/shellStore.js";
 import { listActivity } from "../../libs/api/projects.js";
 import { listNotifications, markRead } from "../../libs/api/notifications.js";
 import { myIssues, myWorklogs } from "../../libs/api/myWork.js";

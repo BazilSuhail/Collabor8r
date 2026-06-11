@@ -5,15 +5,15 @@ import { LOGIN_HERO, REGISTER_HERO } from "./components/auth/AuthHero.jsx";
 import Layout from "./components/layout/Layout.jsx";
 import Page from "./components/layout/Page.jsx";
 import Spinner from "./components/ui/Spinner.jsx";
-import { useAuth } from "./context/AuthContext.jsx";
-import { ProjectProvider } from "./context/ProjectContext.jsx";
+import { useAuth } from "./stores/authStore.js";
+import { ProjectStoreProvider } from "./stores/projectStore.js";
 import SessionLoader from "./components/auth/SessionLoader.jsx";
 import { health } from "./libs/api/auth.js";
 import { closeAllModals } from "./components/ui/Modal.jsx";
 import calendarCss from "./styles/calendar.css?url";
 import pipelineCss from "./styles/pipeline.css?url";
 
-// AuthContext status: "loading" while the session boots, then "authenticated" or "anonymous".
+// Auth status: "loading" while the session boots, then "authenticated" or "anonymous".
 function RequireAuth() {
   const { status } = useAuth();
   const location = useLocation();
@@ -25,9 +25,9 @@ function RequireAuth() {
 function RequireProject() {
   const { projectId } = useParams();
   return (
-    <ProjectProvider key={projectId} projectId={projectId}>
+    <ProjectStoreProvider key={projectId} projectId={projectId}>
       <Outlet />
-    </ProjectProvider>
+    </ProjectStoreProvider>
   );
 }
 

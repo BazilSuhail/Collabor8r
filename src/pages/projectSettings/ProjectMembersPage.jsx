@@ -12,9 +12,9 @@ import Input from "../../components/ui/Input.jsx";
 import Select from "../../components/ui/Select.jsx";
 import SegmentedControl from "../../components/ui/SegmentedControl.jsx";
 import SecretRevealModal from "../../components/shared/SecretRevealModal.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
+import { useProject } from "../../stores/projectStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import {
   createProjectInvite,

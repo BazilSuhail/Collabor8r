@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useToast } from "../../stores/toastStore.js";
 import { createIssue, updateIssue } from "../../libs/api/issues.js";
 import { paths } from "../../utils/paths.js";
 import JerryButton from "../ai/JerryButton.jsx";

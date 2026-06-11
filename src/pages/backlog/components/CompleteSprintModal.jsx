@@ -2,7 +2,7 @@
 import FormModal from "../../../components/ui/FormModal.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import Select from "../../../components/ui/Select.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { completeSprint } from "../../../libs/api/boards.js";
 
 const BACKLOG = "backlog";

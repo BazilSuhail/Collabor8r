@@ -1,7 +1,7 @@
 // feat(pages/settings/components/ChangePasswordForm): change the password, which signs every session out and sends the user to sign in again.
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../../context/AuthContext.jsx";
+import { useAuth } from "../../../stores/authStore.js";
 import { useMutation } from "../../../hooks/useMutation.js";
 import Button from "../../../components/ui/Button.jsx";
 import Input from "../../../components/ui/Input.jsx";
@@ -14,7 +14,7 @@ export default function ChangePasswordForm() {
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [clientError, setClientError] = useState(null);
-  // No toast options here: AuthContext already toasts "Password changed. Sign in again."
+  // No toast options here: the auth store already toasts "Password changed. Sign in again."
   // The wrapper resolves to true so a successful run is told apart from a failed one.
   const mutation = useMutation(async (body) => {
   await changePassword(body);

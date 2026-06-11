@@ -9,7 +9,7 @@ import EmptyState from "../../components/ui/EmptyState.jsx";
 import Illustration from "../../components/ui/Illustration.jsx";
 import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
-import { useOrg } from "../../context/OrgContext.jsx";
+import { useOrg } from "../../stores/orgStore.js";
 import { listOrgAudit } from "../../libs/api/orgs.js";
 import { paths } from "../../utils/paths.js";
 import { emptyCopy } from "../../metadata/empty.js";

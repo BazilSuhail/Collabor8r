@@ -1,6 +1,6 @@
 // feat(pages/settings/SecurityPage): change the password, review sessions, manage API tokens and sign out everywhere.
 import { useState } from "react";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import PageHead from "../../components/layout/PageHead.jsx";
 import Button from "../../components/ui/Button.jsx";

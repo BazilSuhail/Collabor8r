@@ -2,21 +2,19 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import { ToastProvider } from "./context/ToastContext.jsx";
-import { AuthProvider } from "./context/AuthContext.jsx";
-import { OrgProvider } from "./context/OrgContext.jsx";
+import ToastViewport from "./components/ui/ToastViewport.jsx";
+import { initAuth } from "./stores/authStore.js";
+import { initOrg } from "./stores/orgStore.js";
 import "./styles/index.css";
+
+initAuth();
+initOrg();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <ToastProvider>
-        <AuthProvider>
-          <OrgProvider>
-            <App />
-          </OrgProvider>
-        </AuthProvider>
-      </ToastProvider>
+      <App />
+      <ToastViewport />
     </BrowserRouter>
   </StrictMode>
 );

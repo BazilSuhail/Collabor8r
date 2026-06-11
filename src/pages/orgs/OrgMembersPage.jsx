@@ -14,9 +14,9 @@ import MemberFormModal from "../../components/members/MemberFormModal.jsx";
 import InviteList from "../../components/members/InviteList.jsx";
 import JoinRequestList from "../../components/members/JoinRequestList.jsx";
 import SecretRevealModal from "../../components/shared/SecretRevealModal.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import { useOrg } from "../../context/OrgContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
+import { useOrg } from "../../stores/orgStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import {
   createOrgInvite,
   decideOrgJoin,

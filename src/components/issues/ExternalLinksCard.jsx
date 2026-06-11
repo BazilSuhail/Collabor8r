@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useProject } from "../../context/ProjectContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import {
   createExternalLink,
   deleteExternalLink,

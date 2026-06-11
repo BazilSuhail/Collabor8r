@@ -1,7 +1,7 @@
 // feat(pages/auth/LoginPage): sign a user in with email and password and return them to the page they asked for.
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../stores/authStore.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import Button from "../../components/ui/Button.jsx";

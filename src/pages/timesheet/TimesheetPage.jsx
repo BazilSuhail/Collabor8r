@@ -7,7 +7,7 @@ import EmptyState from "../../components/ui/EmptyState.jsx";
 import Illustration from "../../components/ui/Illustration.jsx";
 import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
 import { getTimesheet } from "../../libs/api/issues.js";
 import { searchUsers } from "../../libs/api/users.js";
 import { cn } from "../../utils/cn.js";

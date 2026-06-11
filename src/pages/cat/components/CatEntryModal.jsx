@@ -4,7 +4,7 @@ import { Icon } from "../../../components/ui/Icon.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import Select from "../../../components/ui/Select.jsx";
 import Switch from "../../../components/ui/Switch.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { createCatEntry, createTerm, updateCatEntry, updateTerm } from "../../../libs/api/planning.js";
 
 const STATUS_OPTIONS = [

@@ -6,8 +6,8 @@ import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import DataTable from "../../components/ui/DataTable.jsx";
 import SegmentedControl from "../../components/ui/SegmentedControl.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
-import { useToast } from "../../context/ToastContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
+import { useToast } from "../../stores/toastStore.js";
 import {
   deleteCustomer,
   deleteRequestType,

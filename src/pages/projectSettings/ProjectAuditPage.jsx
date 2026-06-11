@@ -7,7 +7,7 @@ import { Icon } from "../../components/ui/Icon.jsx";
 import DataTable from "../../components/ui/DataTable.jsx";
 import Select from "../../components/ui/Select.jsx";
 import SideModal from "../../components/ui/SideModal.jsx";
-import { useProject } from "../../context/ProjectContext.jsx";
+import { useProject } from "../../stores/projectStore.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { listProjectAudit } from "../../libs/api/projects.js";
 import { searchUsers } from "../../libs/api/users.js";

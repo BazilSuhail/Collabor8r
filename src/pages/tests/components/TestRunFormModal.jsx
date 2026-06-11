@@ -2,7 +2,7 @@
 import FormModal from "../../../components/ui/FormModal.jsx";
 import { Icon } from "../../../components/ui/Icon.jsx";
 import Input from "../../../components/ui/Input.jsx";
-import { useToast } from "../../../context/ToastContext.jsx";
+import { useToast } from "../../../stores/toastStore.js";
 import { createTestRun } from "../../../libs/api/tests.js";
 
 const initialValues = { name: "", environment: "", buildVersion: "" };
