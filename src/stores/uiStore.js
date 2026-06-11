@@ -1,5 +1,5 @@
 // zustand store for UI preferences: theme, sidebar mini mode and density.
-// Same localStorage keys and DOM effects as the hooks in hooks/store.js, so both can be read safely during migration.
+// Theme, sidebar mini mode and density. Persisted to localStorage and mirrored onto <html>.
 import { create } from "zustand";
 
 const KEYS = { theme: "hearth:theme", mini: "hearth:mini", density: "hearth:density" };
@@ -21,13 +21,13 @@ const write = (key, value) => {
   }
 };
 
-const resolve = (pref) => {
+export const resolveTheme = (pref) => {
   if (pref !== "system") return pref;
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
 const applyTheme = (theme) => {
-  document.documentElement.dataset.theme = resolve(theme);
+  document.documentElement.dataset.theme = resolveTheme(theme);
 };
 
 const readTheme = () => {
@@ -44,7 +44,7 @@ export const useUiStore = create((set, get) => ({
   density: read(KEYS.density, "comfortable") === "compact" ? "compact" : "comfortable",
 
   setTheme: (theme) => set({ theme }),
-  toggleTheme: () => get().setTheme(resolve(get().theme) === "dark" ? "light" : "dark"),
+  toggleTheme: () => get().setTheme(resolveTheme(get().theme) === "dark" ? "light" : "dark"),
   toggleMini: () => set((s) => ({ mini: !s.mini })),
   setDensity: (density) => set({ density }),
 }));

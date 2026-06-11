@@ -5,7 +5,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { registerModalHooks } from "../ui/Modal.jsx";
 import { getPopLayer } from "../ui/Dropdown.jsx";
-import { useTheme, useSidebar } from "../../hooks/store.js";
+import { useUiStore, resolveTheme } from "../../stores/uiStore.js";
 import { gsap, prefersReduced } from "../../utils/motion.js";
 import { useResource } from "../../hooks/useResource.js";
 import { ORG_ROLE_ORDER, PROJECT_ROLE_ORDER } from "../../utils/permissions.js";
@@ -129,8 +129,12 @@ function ShellBody() {
   const { status: authStatus, user, logout } = useAuth();
   const { orgs, org } = useOrg();
   const { drawer, finderOpen, openFinder, closeFinder, createIssue, openCreateIssue, closeCreateIssue, unread } = useShell();
-  const theme = useTheme();
-  const side = useSidebar();
+  const pref = useUiStore((s) => s.theme);
+  const setPref = useUiStore((s) => s.setTheme);
+  const toggleTheme = useUiStore((s) => s.toggleTheme);
+  const theme = { pref, setPref, toggle: toggleTheme, resolved: resolveTheme(pref) };
+  const mini = useUiStore((s) => s.mini);
+  const toggleMini = useUiStore((s) => s.toggleMini);
   const mobile = useMobile();
   const signedIn = authStatus === "authenticated";
   const { setOpen, show } = drawer;
@@ -309,8 +313,8 @@ function ShellBody() {
             personal={Boolean(project) && !project.orgId}
             role={role}
             badges={badges}
-            mini={side.mini}
-            onToggle={side.toggle}
+            mini={mini}
+            onToggle={toggleMini}
             openSearch={openFinder}
             user={user}
             goal={goal}

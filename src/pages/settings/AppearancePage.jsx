@@ -1,5 +1,5 @@
 // feat(pages/settings/AppearancePage): switch theme and density, remembered on this device.
-import { useTheme, useDensity } from "../../hooks/store.js";
+import { useUiStore } from "../../stores/uiStore.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { THEME_OPTIONS, DENSITY_OPTIONS } from "../../metadata/settings.js";
 import PageHead from "../../components/layout/PageHead.jsx";
@@ -7,8 +7,10 @@ import SegmentedControl from "../../components/ui/SegmentedControl.jsx";
 import { Icon } from "../../components/ui/Icon.jsx";
 
 export default function AppearancePage() {
-  const { pref, setPref } = useTheme();
-  const { density, setDensity } = useDensity();
+  const pref = useUiStore((s) => s.theme);
+  const setPref = useUiStore((s) => s.setTheme);
+  const density = useUiStore((s) => s.density);
+  const setDensity = useUiStore((s) => s.setDensity);
 
   useViewEntry(
     "appearance",
