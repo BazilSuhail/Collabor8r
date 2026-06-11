@@ -17,9 +17,9 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { getBoardIssues, listBoards, rankIssue } from "../../libs/api/boards.js";
 import { transitionIssue } from "../../libs/api/issues.js";
 import { emptyCopy } from "../../metadata/empty.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { bindLift, cardRise, fadeUp, gsap, prefersReduced, scaled, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import BoardColumn from "./components/BoardColumn.jsx";
 import BoardSettingsModal from "./components/BoardSettingsModal.jsx";
 

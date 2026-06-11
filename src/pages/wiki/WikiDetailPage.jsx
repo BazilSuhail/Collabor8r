@@ -11,11 +11,11 @@ import WikiHistoryDrawer from "../../components/wiki/WikiHistoryDrawer.jsx";
 import WikiList from "../../components/wiki/WikiList.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { deletePage, getPage, listPages } from "../../libs/api/wiki.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { relativeTime } from "../../utils/format.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 
 const NONE = Promise.resolve({ data: [], meta: null });

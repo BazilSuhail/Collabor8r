@@ -10,7 +10,6 @@ export const archiveOrg = (orgId) => api.delete(`/orgs/${orgId}`);
 
 export const listGroups = (orgId, params) => api.get(`/orgs/${orgId}/groups`, { params });
 export const createGroup = (orgId, body) => api.post(`/orgs/${orgId}/groups`, body);
-export const getGroup = (orgId, groupId) => api.get(`/orgs/${orgId}/groups/${groupId}`);
 export const updateGroup = (orgId, groupId, body) =>
   api.patch(`/orgs/${orgId}/groups/${groupId}`, body);
 export const deleteGroup = (orgId, groupId) => api.delete(`/orgs/${orgId}/groups/${groupId}`);

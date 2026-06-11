@@ -2,7 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import SegmentedControl from "../../../components/ui/SegmentedControl.jsx";
 import { useProject } from "../../../context/ProjectContext.jsx";
-import { paths } from "../../../routes/paths.js";
+import { paths } from "../../../utils/paths.js";
 
 const SECTIONS = [
   { value: "general", label: "General", to: paths.projectSettings },

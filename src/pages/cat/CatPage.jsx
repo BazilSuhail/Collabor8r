@@ -14,7 +14,7 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { deleteCatEntry, deleteTerm, listCatEntries, listGlossary } from "../../libs/api/planning.js";
 import { EMPTY } from "../../metadata/empty.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import CatEntryModal from "./components/CatEntryModal.jsx";
 
 const withIds = (res) => ({ ...res, data: res.data.map((r) => ({ ...r, id: r.id ?? r._id })) });

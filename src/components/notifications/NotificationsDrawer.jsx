@@ -8,8 +8,8 @@ import NotificationList from "./NotificationList.jsx";
 import { useShell } from "../../context/ShellContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { listNotifications, markAllRead, markRead } from "../../libs/api/notifications.js";
-import { useResource } from "../../utils/useResource.js";
-import { paths } from "../../routes/paths.js";
+import { useResource } from "../../hooks/useResource.js";
+import { paths } from "../../utils/paths.js";
 
 const EMPTY = { data: [], meta: null };
 const idOf = (n) => n.id ?? n._id;

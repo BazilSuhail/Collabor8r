@@ -11,11 +11,11 @@ import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { listOrgAudit } from "../../libs/api/orgs.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { bindLift, cardRise, fadeUp, gsap, useViewEntry } from "../../utils/motion.js";
 import { can } from "../../utils/permissions.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 
 // Action names the org services write to the audit log.
 const ACTION_OPTIONS = [

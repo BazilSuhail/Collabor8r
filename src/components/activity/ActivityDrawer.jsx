@@ -5,8 +5,8 @@ import EmptyState from "../ui/EmptyState.jsx";
 import Skeleton from "../ui/Skeleton.jsx";
 import ActivityList from "./ActivityList.jsx";
 import { listActivity } from "../../libs/api/projects.js";
-import { useResource } from "../../utils/useResource.js";
-import { paths } from "../../routes/paths.js";
+import { useResource } from "../../hooks/useResource.js";
+import { paths } from "../../utils/paths.js";
 
 const EMPTY = { data: [], meta: null };
 

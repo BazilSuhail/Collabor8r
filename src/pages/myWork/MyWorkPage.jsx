@@ -15,12 +15,12 @@ import Skeleton from "../../components/ui/Skeleton.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { transitionIssue } from "../../libs/api/issues.js";
 import { myIssues, myWorklogs } from "../../libs/api/myWork.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { cn } from "../../utils/cn.js";
 import { formatDate } from "../../utils/format.js";
 import { statusTone } from "../../utils/issueVisuals.js";
 import { bindLift, cardRise, fadeUp, flip, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 
 const VIEW = "my-work";
 const idOf = (item) => item?.id ?? item?._id ?? null;

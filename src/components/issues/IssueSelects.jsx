@@ -2,12 +2,12 @@ import { listReleases, listSprints } from "../../libs/api/boards.js";
 import { listConfig, listLabels, listWorkflows } from "../../libs/api/config.js";
 import { searchUsers } from "../../libs/api/users.js";
 import { priorityIcon, priorityTone, statusTone, typeIcon } from "../../utils/issueVisuals.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import Select from "../ui/Select.jsx";
 
 // Server records come back with _id; some responses carry id. Both are accepted.
 export const idOf = (item) => item?.id ?? item?._id ?? null;
-export const statusKey = (status) => status?.id ?? status?.key ?? null;
+const statusKey = (status) => status?.id ?? status?.key ?? null;
 
 const EMPTY = Object.freeze({ statuses: [], types: [], priorities: [], labels: [] });
 

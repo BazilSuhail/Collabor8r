@@ -7,10 +7,14 @@ import { prefersReduced } from "../../utils/motion.js";
 const LOGIN_PHRASES = ["Something Beautiful", "the Next Innovation", "Our Global Community", "a Creative Future"];
 const REGISTER_PHRASES = ["Build Bold Projects", "Empower your Team", "Join the Network", "Innovate Together"];
 
+// One gradient for both panels: the Sign in button's ember (#e86640 -> #c94820 in .btn--ember) fading to black.
+const HERO_BG = "bg-[linear-gradient(160deg,#e86640_0%,#c94820_35%,#140c09_70%,#000000_100%)]";
+// Register panel: same stops, direction flipped by 180deg so the gradient runs the other way.
+const HERO_BG_FLIPPED = "bg-[linear-gradient(340deg,#e86640_0%,#c94820_35%,#140c09_70%,#000000_100%)]";
+
 export const LOGIN_HERO = {
   prefix: "Be a Part of",
   phrases: LOGIN_PHRASES,
-  bg: "bg-[#0B0B0B]",
   accent: "#FF4D24",
   shape: "triangle",
   side: "right",
@@ -19,8 +23,7 @@ export const LOGIN_HERO = {
 export const REGISTER_HERO = {
   prefix: "Ready to",
   phrases: REGISTER_PHRASES,
-  bg: "bg-[#FF4D24]",
-  accent: "#FFFFFF",
+  accent: "#C2410C",
   shape: "hexagon",
   side: "left",
 };
@@ -62,10 +65,11 @@ function useTypewriter(phrases) {
   return reduced ? phrases[0] : phrases[index].slice(0, count);
 }
 
+// Sized by the smaller of 20rem and 40% of the viewport height, so short screens do not overflow.
 function Shape({ shape, accent }) {
   if (shape === "hexagon") {
     return (
-      <svg viewBox="0 0 200 200" className="w-64 h-64 sm:w-80 sm:h-80 relative z-10" fill="none" style={{ animation: "auth-spin 30s linear infinite" }}>
+      <svg viewBox="0 0 200 200" className="relative z-10 w-[min(20rem,40dvh)] h-[min(20rem,40dvh)]" fill="none" style={{ animation: "auth-spin 30s linear infinite" }}>
         <polygon points="100,25 165,62 165,138 100,175 35,138 35,62" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" fill="#FFFFFF" fillOpacity="0.08" />
         <line x1="100" y1="25" x2="100" y2="175" stroke="#FFFFFF" strokeWidth="1.5" strokeOpacity="0.6" />
         <line x1="35" y1="62" x2="165" y2="138" stroke="#FFFFFF" strokeWidth="1.5" strokeOpacity="0.4" />
@@ -74,7 +78,7 @@ function Shape({ shape, accent }) {
     );
   }
   return (
-    <svg viewBox="0 0 200 200" className="w-64 h-64 sm:w-80 sm:h-80 relative z-10" fill="none" style={{ animation: "auth-spin 32s linear infinite reverse" }}>
+    <svg viewBox="0 0 200 200" className="relative z-10 w-[min(20rem,40dvh)] h-[min(20rem,40dvh)]" fill="none" style={{ animation: "auth-spin 32s linear infinite reverse" }}>
       <polygon points="100,20 170,160 30,160" stroke={accent} strokeWidth="2" strokeLinejoin="round" fill={accent} fillOpacity="0.15" />
       <polygon points="100,50 150,145 50,145" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.5" strokeDasharray="4 4" fill="none" />
       <line x1="100" y1="20" x2="100" y2="160" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
@@ -86,19 +90,16 @@ function Shape({ shape, accent }) {
 
 const STYLE = `
 @keyframes auth-spin { to { transform: rotate(360deg); } }
-@keyframes auth-float { 0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.2; } 50% { transform: translateY(-18px) scale(1.2); opacity: 0.8; } }
 @keyframes auth-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .auth-hero * { animation: none !important; } }
 `;
 
-export default function AuthHero({ prefix, phrases, bg, accent, shape, side }) {
+export default function AuthHero({ prefix, phrases, accent, shape, side }) {
   const shown = useTypewriter(phrases);
-  const ink = accent === "#FFFFFF" ? "#111111" : accent;
-  const dots = [0, 1, 2, 3];
 
   return (
     <aside
-      className={`auth-hero relative hidden lg:flex flex-col justify-between overflow-hidden rounded-none m-0 self-stretch p-[40px] min-h-[100dvh] text-white ${bg} ${side === "left" ? "lg:order-first" : ""}`}
+      className={`auth-hero relative hidden lg:flex flex-col overflow-hidden rounded-[20px] self-stretch p-[40px] text-white ${side === "left" ? `${HERO_BG_FLIPPED} lg:order-first` : HERO_BG}`}
     >
       <style>{STYLE}</style>
 
@@ -110,41 +111,18 @@ export default function AuthHero({ prefix, phrases, bg, accent, shape, side }) {
         <span>Home</span>
       </Link>
 
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 200 200" className="w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] absolute opacity-30" fill="none" style={{ animation: "auth-spin 28s linear infinite" }}>
-          <circle cx="100" cy="100" r="90" stroke={accent} strokeWidth="1" strokeDasharray="4 8" />
-          <circle cx="100" cy="100" r="70" stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.3" />
-          <circle cx="100" cy="100" r="50" stroke={accent} strokeWidth="1" strokeDasharray="12 12" />
-        </svg>
+      <div className="absolute inset-0 grid place-items-center pointer-events-none" aria-hidden="true">
         <Shape shape={shape} accent={accent} />
-        {dots.map((i) => (
-          <span
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: 6 + i * 2,
-              height: 6 + i * 2,
-              backgroundColor: i % 2 === 0 ? accent : "#FFFFFF",
-              top: `${25 + i * 18}%`,
-              left: `${20 + i * 20}%`,
-              animation: `auth-float ${4 + i}s ease-in-out ${i * 0.8}s infinite`,
-            }}
-          />
-        ))}
       </div>
 
-      <div className="self-end z-10">
-        <img src="/collabor8r.webp" alt="" className="w-10 h-10 object-contain" />
-      </div>
-
-      <div className="relative z-10 max-w-md">
+      <div className="relative z-10 max-w-md mt-auto">
         <h2 className="text-4xl lg:text-5xl font-semibold leading-tight tracking-tight">
           {prefix} <br />
-          <span className="inline-block min-h-[1.2em]" style={{ color: ink }}>
+          <span className="inline-block min-h-[1.2em]" style={{ color: accent }}>
             {shown}
             <span
               className="inline-block w-[3px] h-[0.8em] ml-1 align-middle"
-              style={{ backgroundColor: ink, animation: "auth-blink 0.8s steps(1) infinite" }}
+              style={{ backgroundColor: accent, animation: "auth-blink 0.8s steps(1) infinite" }}
               aria-hidden="true"
             />
           </span>

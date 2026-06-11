@@ -11,8 +11,8 @@ import {
   registerAttachment,
   uploadFile,
 } from "../../libs/api/issues.js";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { useToast } from "../../context/ToastContext.jsx";
 import { relativeTime } from "../../utils/format.js";
 import { cn } from "../../utils/cn.js";

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useToast } from "../../context/ToastContext.jsx";
 import { decideApproval, listApprovals, requestApproval } from "../../libs/api/servicedesk.js";
 import { searchUsers } from "../../libs/api/users.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import Badge from "../ui/Badge.jsx";
 import Button from "../ui/Button.jsx";
 import EmptyState from "../ui/EmptyState.jsx";

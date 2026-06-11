@@ -27,13 +27,11 @@ export const acceptProjectInvite = (token) => api.post("/projects/invites/accept
 
 export const listProjectJoinRequests = (pid, params) =>
   api.get(`${P(pid)}/join-requests`, { params });
-export const requestProjectJoin = (pid, body) => api.post(`${P(pid)}/join-requests`, body);
 export const decideProjectJoin = (pid, requestId, body) =>
   api.post(`${P(pid)}/join-requests/${requestId}/decide`, body);
 
 export const listRoles = (pid, params) => api.get(`${P(pid)}/roles`, { params });
 export const createRole = (pid, body) => api.post(`${P(pid)}/roles`, body);
-export const getRole = (pid, roleId) => api.get(`${P(pid)}/roles/${roleId}`);
 export const updateRole = (pid, roleId, body) => api.patch(`${P(pid)}/roles/${roleId}`, body);
 export const deleteRole = (pid, roleId) => api.delete(`${P(pid)}/roles/${roleId}`);
 

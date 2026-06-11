@@ -17,7 +17,6 @@ export const listRuns = (pid, params) => api.get(`${A(pid)}/runs`, { params });
 
 export const listWebhooks = (pid, params) => api.get(H(pid), { params });
 export const createWebhook = (pid, body) => api.post(H(pid), body);
-export const getWebhook = (pid, webhookId) => api.get(`${H(pid)}/${webhookId}`);
 export const updateWebhook = (pid, webhookId, body) => api.patch(`${H(pid)}/${webhookId}`, body);
 export const deleteWebhook = (pid, webhookId) => api.delete(`${H(pid)}/${webhookId}`);
 export const testWebhook = (pid, webhookId) => api.post(`${H(pid)}/${webhookId}/test`);
@@ -28,7 +27,6 @@ export const redeliver = (pid, webhookId, deliveryId) =>
 
 export const listIntegrations = (pid, params) => api.get(N(pid), { params });
 export const createIntegration = (pid, body) => api.post(N(pid), body);
-export const getIntegration = (pid, integrationId) => api.get(`${N(pid)}/${integrationId}`);
 export const updateIntegration = (pid, integrationId, body) =>
   api.patch(`${N(pid)}/${integrationId}`, body);
 export const deleteIntegration = (pid, integrationId) => api.delete(`${N(pid)}/${integrationId}`);

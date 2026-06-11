@@ -9,7 +9,7 @@ import { useToast } from "../../../context/ToastContext.jsx";
 import { listSprints } from "../../../libs/api/boards.js";
 import { bulkUpdate, deleteIssue, transitionIssue } from "../../../libs/api/issues.js";
 import { searchUsers } from "../../../libs/api/users.js";
-import { useResource } from "../../../utils/useResource.js";
+import { useResource } from "../../../hooks/useResource.js";
 
 const NO_SPRINT = "__backlog";
 const plural = (n) => (n === 1 ? "issue" : "issues");

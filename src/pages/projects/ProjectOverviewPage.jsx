@@ -17,7 +17,7 @@ import { useShell } from "../../context/ShellContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { listBoards } from "../../libs/api/boards.js";
 import { getOverview, listActivity } from "../../libs/api/projects.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { can } from "../../utils/permissions.js";
 import { bindLift, cardRise, fadeUp, gsap, useViewEntry } from "../../utils/motion.js";
 import { groupActivity } from "../../utils/activityRows.js";

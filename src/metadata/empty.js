@@ -1,6 +1,6 @@
 // Empty-state copy per Page view. Pages fall back to EMPTY_DEFAULT.
 
-export const EMPTY_DEFAULT = {
+const EMPTY_DEFAULT = {
   icon: "inbox",
   title: "Nothing here yet",
   text: "Items will show up here once they exist.",

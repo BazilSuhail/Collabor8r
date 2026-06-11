@@ -4,7 +4,7 @@ import Dropdown from "../ui/Dropdown.jsx";
 import { Icon } from "../ui/Icon.jsx";
 import { SWITCH_CLASS } from "./OrgSwitcher.jsx";
 import { listOrgProjects, listPersonalProjects } from "../../libs/api/projects.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 
 // Project switcher for the sidebar. The list loads the first time the menu opens, per org key.
 const pid = (p) => String(p.id ?? p._id);

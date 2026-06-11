@@ -1,7 +1,7 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { NAV_GROUPS } from "../../metadata/nav.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { PROJECT_ROLE_ORDER } from "../../utils/permissions.js";
 import { userAvatarSrc } from "../../utils/media.js";
 import { gsap, prefersReduced, useEntry } from "../../utils/motion.js";

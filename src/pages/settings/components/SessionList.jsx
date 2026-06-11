@@ -1,8 +1,8 @@
 // feat(pages/settings/components/SessionList): list the devices signed in to the account and let the user sign any of them out.
 import { useState } from "react";
 import { listSessions, revokeSession } from "../../../libs/api/users.js";
-import { useResource } from "../../../utils/useResource.js";
-import { useMutation } from "../../../utils/useMutation.js";
+import { useResource } from "../../../hooks/useResource.js";
+import { useMutation } from "../../../hooks/useMutation.js";
 import { relativeTime } from "../../../utils/format.js";
 import Button from "../../../components/ui/Button.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";

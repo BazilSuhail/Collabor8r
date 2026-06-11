@@ -17,8 +17,6 @@ export const deleteIssue = (pid, issueId) => api.delete(I(pid, issueId));
 
 export const listSavedFilters = (pid, params) => api.get(`${P(pid)}/saved-filters`, { params });
 export const createSavedFilter = (pid, body) => api.post(`${P(pid)}/saved-filters`, body);
-export const updateSavedFilter = (pid, filterId, body) =>
-  api.patch(`${P(pid)}/saved-filters/${filterId}`, body);
 export const deleteSavedFilter = (pid, filterId) =>
   api.delete(`${P(pid)}/saved-filters/${filterId}`);
 
@@ -64,10 +62,6 @@ export const deleteLink = (pid, issueId, linkId) =>
 export const listWorklogs = (pid, issueId, params) =>
   api.get(`${I(pid, issueId)}/worklogs`, { params });
 export const addWorklog = (pid, issueId, body) => api.post(`${I(pid, issueId)}/worklogs`, body);
-export const updateWorklog = (pid, issueId, worklogId, body) =>
-  api.patch(`${I(pid, issueId)}/worklogs/${worklogId}`, body);
-export const deleteWorklog = (pid, issueId, worklogId) =>
-  api.delete(`${I(pid, issueId)}/worklogs/${worklogId}`);
 export const getTimesheet = (pid, params) => api.get(`${P(pid)}/worklogs`, { params });
 
 export const getHistory = (pid, issueId, params) =>

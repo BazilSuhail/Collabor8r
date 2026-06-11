@@ -9,7 +9,7 @@ import SideModal from "../../../components/ui/SideModal.jsx";
 import { useProject } from "../../../context/ProjectContext.jsx";
 import { useToast } from "../../../context/ToastContext.jsx";
 import { createSavedFilter, deleteSavedFilter, listSavedFilters } from "../../../libs/api/issues.js";
-import { useResource } from "../../../utils/useResource.js";
+import { useResource } from "../../../hooks/useResource.js";
 
 const withId = (f) => ({ ...f, id: String(f.id ?? f._id) });
 

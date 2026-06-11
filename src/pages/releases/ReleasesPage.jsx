@@ -11,7 +11,7 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { deleteRelease, listReleases, shipRelease } from "../../libs/api/boards.js";
 import { formatDate } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, useEntry, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import ReleaseFormModal from "./components/ReleaseFormModal.jsx";
 
 const VIEW = "releases";

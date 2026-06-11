@@ -1,7 +1,7 @@
 // feat(pages/integrations/components/IntegrationsTabs): switch between the integrations catalog and the webhooks list.
 import { useNavigate } from "react-router-dom";
 import SegmentedControl from "../../../components/ui/SegmentedControl.jsx";
-import { paths } from "../../../routes/paths.js";
+import { paths } from "../../../utils/paths.js";
 
 export default function IntegrationsTabs({ pid, active }) {
   const navigate = useNavigate();

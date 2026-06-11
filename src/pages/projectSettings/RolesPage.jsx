@@ -16,7 +16,7 @@ import { createRole, deleteRole, listRoles, updateRole } from "../../libs/api/pr
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import { PERMISSION_GROUPS } from "../../utils/permissionGroups.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 import RoleMatrix from "./components/RoleMatrix.jsx";
 

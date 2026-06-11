@@ -6,7 +6,7 @@ import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import Button from "../../components/ui/Button.jsx";
 import Input from "../../components/ui/Input.jsx";
-import { Icon } from "../../components/ui/Icon.jsx";
+import { AuthHeader, FormAlert, GoogleBlock, fieldError, messageOr, withIcon } from "../../components/auth/AuthParts.jsx";
 
 export default function RegisterPage() {
   const { status, register } = useAuth();
@@ -53,11 +53,11 @@ export default function RegisterPage() {
       } else if (err?.status === 422) {
         const map = toFieldErrors(err.errors);
         setFieldErrors(map);
-        if (!Object.keys(map).length) setFormError("Check the highlighted fields.");
+        if (!Object.keys(map).length) setFormError({ message: "Check the highlighted fields." });
       } else if (err?.status === 429) {
-        setFormError(err.message || "Too many attempts. Try again in a few minutes.");
+        setFormError({ status: 429, message: messageOr(err.message, "Too many attempts. Try again in a few minutes.") });
       } else {
-        setFormError(err?.message || "Could not create your account. Try again.");
+        setFormError({ status: err?.status, message: messageOr(err?.message, "Could not create your account. Try again.") });
       }
     } finally {
       setPending(false);
@@ -65,68 +65,67 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="grid gap-[18px]">
-
-      <header data-enter className="grid gap-[10px]">
-        <span className="grid place-items-center flex-none w-[34px] h-[34px] rounded-ctl bg-well text-muted">
-          <Icon name="user" />
-        </span>
-        <h1 className="[font:600_22px_var(--display)] tracking-[-0.015em] text-text">Create account</h1>
-        <p className="text-muted text-[14px]">Passwords need at least 8 characters.</p>
-      </header>
-
-      <form noValidate onSubmit={submit} className="grid gap-[14px]" data-enter>
+    <div className="grid gap-[22px] [@media(max-height:760px)]:gap-[14px]">
+      <AuthHeader icon="leads" title="Create account" subtitle="Passwords need at least 8 characters." />
+     
+      <form
+        noValidate
+        onSubmit={submit}
+        onChange={() => setFormError(null)}
+        className="grid gap-[14px] [@media(max-height:760px)]:gap-[10px]"
+        data-enter
+      >
         <Input
-          label="Display name"
+          label={withIcon("user", "Display name")}
           name="displayName"
           autoComplete="name"
           hint="Optional. Shown to people you work with."
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
-          error={fieldErrors.displayName}
+          error={fieldError(fieldErrors.displayName)}
         />
         <Input
-          label="Email"
+          label={withIcon("mail", "Email")}
           type="email"
           name="email"
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          error={fieldErrors.email}
+          error={fieldError(fieldErrors.email)}
           hint="Use an address you can access."
           required
         />
         <Input
-          label="Password"
+          label={withIcon("lock", "Password")}
           type="password"
           name="password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          error={fieldErrors.password}
+          error={fieldError(fieldErrors.password)}
           hint="At least 8 characters."
           required
         />
         <Input
-          label="Confirm password"
+          label={withIcon("lock", "Confirm password")}
           type="password"
           name="confirm"
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          error={fieldErrors.confirm}
+          error={fieldError(fieldErrors.confirm)}
           hint="Re-enter the same password."
           required
         />
 
-        <p role="alert" className="text-bad text-[13px] font-semibold empty:hidden">
-          {formError ?? ""}
-        </p>
+        <FormAlert error={formError} />
 
         <Button type="submit" variant="ember" loading={pending} className="w-full justify-center">
           Create account
         </Button>
       </form>
+
+      <GoogleBlock label="Sign up with Google" />
 
       <p data-enter className="text-center text-muted text-[14px]">
         Already have an account?{" "}

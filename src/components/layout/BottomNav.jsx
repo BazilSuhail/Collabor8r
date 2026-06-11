@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { BOTTOM_NAV } from "../../metadata/nav.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { gsap, prefersReduced } from "../../utils/motion.js";
 import { Icon } from "../ui/Icon.jsx";
 

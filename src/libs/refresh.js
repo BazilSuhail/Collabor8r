@@ -28,7 +28,7 @@ const EXCLUDED = /\/auth\/(login|register|refresh|change-password|logout)$/;
 
 export const isExcludedPath = (url = '') => EXCLUDED.test(url.split('?')[0]);
 
-export const isFresh = (token) => {
+const isFresh = (token) => {
   const exp = decodeExp(token);
   return exp !== null && exp - LEAD_MS > Date.now();
 };

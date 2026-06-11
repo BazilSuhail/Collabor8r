@@ -13,7 +13,7 @@ import { listProjectAudit } from "../../libs/api/projects.js";
 import { searchUsers } from "../../libs/api/users.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { formatDateTime } from "../../utils/format.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 
 const ALL = "";

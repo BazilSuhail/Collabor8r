@@ -30,9 +30,9 @@ import {
 import { searchUsers } from "../../libs/api/users.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { formatDate } from "../../utils/format.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
-import { paths } from "../../routes/paths.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { paths } from "../../utils/paths.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 
 const SYSTEM_ROLES = [

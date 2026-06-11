@@ -11,9 +11,9 @@ import { useProject } from "../../context/ProjectContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { deleteTestCase, listTestCases, listTestRuns } from "../../libs/api/tests.js";
 import { EMPTY } from "../../metadata/empty.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import TestCaseFormModal from "./components/TestCaseFormModal.jsx";
 import TestRunFormModal from "./components/TestRunFormModal.jsx";
 

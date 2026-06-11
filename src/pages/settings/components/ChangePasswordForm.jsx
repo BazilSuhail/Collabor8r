@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext.jsx";
-import { useMutation } from "../../../utils/useMutation.js";
+import { useMutation } from "../../../hooks/useMutation.js";
 import Button from "../../../components/ui/Button.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import { Icon } from "../../../components/ui/Icon.jsx";

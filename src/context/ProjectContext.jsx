@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo } from 'reac
 import { listConfig, listLabels, listWorkflows } from '../libs/api/config.js';
 import { getProject, listProjectMembers } from '../libs/api/projects.js';
 import { can as canFor, ORG_ROLE_ORDER, PROJECT_ROLE_ORDER } from '../utils/permissions.js';
-import { useResource } from '../utils/useResource.js';
+import { useResource } from '../hooks/useResource.js';
 import { useAuth } from './AuthContext.jsx';
 import { useOrg } from './OrgContext.jsx';
 

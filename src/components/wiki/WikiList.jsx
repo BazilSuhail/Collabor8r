@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Button from "../ui/Button.jsx";
 import Highlight from "../ui/Highlight.jsx";
 import { Icon } from "../ui/Icon.jsx";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { cn } from "../../utils/cn.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);

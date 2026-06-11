@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { acceptProjectInvite } from "../../libs/api/projects.js";
 import { useToast } from "../../context/ToastContext.jsx";
 import { useViewEntry, fadeUp, scaled } from "../../utils/motion.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import Button from "../../components/ui/Button.jsx";
 import EmptyState from "../../components/ui/EmptyState.jsx";
 import { Icon } from "../../components/ui/Icon.jsx";

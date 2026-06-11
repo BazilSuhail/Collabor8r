@@ -25,7 +25,7 @@ const depthScale = (depth) => 1 - 0.03 * depth;
 // One toast. Enters with F.6, sits behind newer toasts with a depth scale,
 // and leaves with F.6. onGone fires once the exit is done (or at once under
 // reduced motion), so the provider can remove it and shift the stack.
-export function ToastItem({ item, depth, onDismiss, onGone }) {
+function ToastItem({ item, depth, onDismiss, onGone }) {
   const ref = useRef(null);
   const depthRef = useRef(depth);
   const mountedOnce = useRef(false);

@@ -12,7 +12,7 @@ import { useProject } from "../../context/ProjectContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { connectIntegration, deleteIntegration, disconnectIntegration, listIntegrations } from "../../libs/api/automation.js";
 import { bindLift, cardRise, fadeUp, flip, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import IntegrationCard, { CATEGORIES, PROVIDER_BY_KEY, PROVIDERS } from "./components/IntegrationCard.jsx";
 import IntegrationFormModal from "./components/IntegrationFormModal.jsx";
 import IntegrationsTabs from "./components/IntegrationsTabs.jsx";

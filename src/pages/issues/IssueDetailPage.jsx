@@ -26,12 +26,12 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { listReleases, listSprints } from "../../libs/api/boards.js";
 import { deleteIssue, getIssueByKey, listChildren, listWorklogs, transitionIssue, updateIssue } from "../../libs/api/issues.js";
 import { searchUsers } from "../../libs/api/users.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { formatDuration, parseDuration } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { priorityTone, statusTone, typeIcon } from "../../utils/issueVisuals.js";
-import { useResource } from "../../utils/useResource.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
 
 const TABS = [
   { value: "comments", label: "Comments" },

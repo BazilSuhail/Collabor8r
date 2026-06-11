@@ -1,5 +1,5 @@
 // feat(pages/settings/AppearancePage): switch theme and density, remembered on this device.
-import { useTheme, useDensity } from "../../utils/store.js";
+import { useTheme, useDensity } from "../../hooks/store.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { THEME_OPTIONS, DENSITY_OPTIONS } from "../../metadata/settings.js";
 import PageHead from "../../components/layout/PageHead.jsx";

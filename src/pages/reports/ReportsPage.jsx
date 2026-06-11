@@ -14,7 +14,7 @@ import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
 import EmptyState from "../../components/ui/EmptyState.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import { formatNumber } from "../../utils/format.js";
 import { cardRise, fadeUp, bindLift, useViewEntry } from "../../utils/motion.js";
 import {

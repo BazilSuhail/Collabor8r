@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { gsap, prefersReduced } from "../../utils/motion.js";
 import { BrandMark, Icon } from "../ui/Icon.jsx";
 import { AccountMenu, SideGoal, SideNav } from "./Sidebar.jsx";

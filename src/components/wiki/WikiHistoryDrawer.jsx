@@ -5,8 +5,8 @@ import ConfirmDialog from "../ui/ConfirmDialog.jsx";
 import EmptyState from "../ui/EmptyState.jsx";
 import Skeleton from "../ui/Skeleton.jsx";
 import MarkdownView from "./MarkdownView.jsx";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { getVersion, listVersions, restoreVersion } from "../../libs/api/wiki.js";
 import { relativeTime } from "../../utils/format.js";
 

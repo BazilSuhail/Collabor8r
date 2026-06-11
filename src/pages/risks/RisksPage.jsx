@@ -12,7 +12,7 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { deleteRisk, listRisks } from "../../libs/api/planning.js";
 import { EMPTY } from "../../metadata/empty.js";
 import { bindLift, cardRise, fadeUp, flip, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import RiskFormModal from "./components/RiskFormModal.jsx";
 import RiskMatrix, { riskTone } from "./components/RiskMatrix.jsx";
 

@@ -15,9 +15,9 @@ import MarkdownEditor from "../../components/wiki/MarkdownEditor.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { createPage, getPage, listPages, listSpaces, updatePage } from "../../libs/api/wiki.js";
-import { paths } from "../../routes/paths.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { useResource } from "../../utils/useResource.js";
+import { paths } from "../../utils/paths.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);

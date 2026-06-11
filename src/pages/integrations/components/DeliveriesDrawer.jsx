@@ -5,7 +5,7 @@ import SideModal from "../../../components/ui/SideModal.jsx";
 import { useToast } from "../../../context/ToastContext.jsx";
 import { listDeliveries, redeliver } from "../../../libs/api/automation.js";
 import { relativeTime } from "../../../utils/format.js";
-import { usePaged } from "../../../utils/usePaged.js";
+import { usePaged } from "../../../hooks/usePaged.js";
 
 const withId = (row) => ({ ...row, id: String(row.id ?? row._id) });
 

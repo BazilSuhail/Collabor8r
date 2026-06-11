@@ -1,8 +1,8 @@
-import { paths } from "../routes/paths.js";
+import { paths } from "../utils/paths.js";
 
 // requires: minimum project role to see the entry (null = any signed-in user).
 // project: true = only shown when a project is selected; `to` receives the project id.
-export const MAIN_NAV = [
+const MAIN_NAV = [
   { id: "dashboard", label: "Dashboard", icon: "dashboard", to: () => paths.dashboard(), requires: null },
   { id: "my-work", label: "My work", icon: "tasks", to: () => paths.myWork(), requires: null },
   { id: "calendar", label: "Calendar", icon: "calendar", to: () => paths.calendar(), requires: null },
@@ -11,7 +11,7 @@ export const MAIN_NAV = [
   { id: "board-hub", label: "Board", icon: "kanban", to: () => paths.boardHub(), requires: null },
 ];
 
-export const PROJECT_NAV = [
+const PROJECT_NAV = [
   { id: "overview", label: "Overview", icon: "home", to: (pid) => paths.project(pid), requires: "viewer" },
   { id: "issues", label: "Issues", icon: "task", to: (pid) => paths.issues(pid), requires: "viewer" },
   { id: "board", label: "Board", icon: "kanban", to: (pid) => paths.board(pid), requires: "viewer" },
@@ -34,7 +34,7 @@ export const PROJECT_NAV = [
   { id: "project-settings", label: "Project settings", icon: "gear", to: (pid) => paths.projectSettings(pid), requires: "lead" },
 ];
 
-export const SETTINGS_NAV = [
+const SETTINGS_NAV = [
   { id: "settings", label: "Settings", icon: "settings", to: () => paths.settings(), requires: null },
   { id: "organization", label: "Organization", icon: "building", to: () => paths.orgs(), requires: null },
   { id: "ai", label: "AI drafts", icon: "sparkle", to: () => paths.ai(), requires: null },

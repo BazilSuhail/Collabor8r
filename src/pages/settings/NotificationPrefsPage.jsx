@@ -1,8 +1,8 @@
 // feat(pages/settings/NotificationPrefsPage): choose which notification kinds reach the user on each channel.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getPrefs, putPrefs } from "../../libs/api/users.js";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { useEntry, useViewEntry, fadeUp } from "../../utils/motion.js";
 import { NOTIFICATION_CHANNELS, NOTIFICATION_KINDS } from "../../metadata/settings.js";
 import PageHead from "../../components/layout/PageHead.jsx";

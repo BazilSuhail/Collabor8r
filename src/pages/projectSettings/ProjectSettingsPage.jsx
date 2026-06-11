@@ -20,9 +20,9 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { archiveProject, decideProjectJoin, listProjectJoinRequests, updateProject } from "../../libs/api/projects.js";
 import { listBoards, updateBoard } from "../../libs/api/boards.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 
 // Matches the server's updateProjectSchema. Fields the server does not accept are not shown.

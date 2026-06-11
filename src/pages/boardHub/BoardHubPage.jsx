@@ -12,12 +12,12 @@ import Select from "../../components/ui/Select.jsx";
 import Skeleton from "../../components/ui/Skeleton.jsx";
 import { getBoardIssues, listBoardProjects, saveBoardOrder } from "../../libs/api/boardhub.js";
 import { transitionIssue } from "../../libs/api/issues.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { cn } from "../../utils/cn.js";
 import { userAvatarSrc } from "../../utils/media.js";
 import { priorityIcon, priorityTone, statusTone } from "../../utils/issueVisuals.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { useResource } from "../../utils/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
 
 const PROJECT_TYPE = "application/x-board-project";
 const ISSUE_TYPE = "application/x-board-issue";

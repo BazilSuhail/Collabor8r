@@ -22,12 +22,12 @@ import { deleteIssue, listIssues } from "../../libs/api/issues.js";
 import { summary } from "../../libs/api/reports.js";
 import { searchUsers } from "../../libs/api/users.js";
 import { emptyCopy } from "../../metadata/empty.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { relativeTime } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { priorityIcon, priorityTone, statusTone, typeIcon } from "../../utils/issueVisuals.js";
-import { useResource } from "../../utils/useResource.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import BulkBar from "./components/BulkBar.jsx";
 import SavedFiltersPanel from "./components/SavedFiltersPanel.jsx";
 

@@ -78,7 +78,7 @@ function ConfirmRequest({ opts, settle, teardown }) {
   );
 }
 
-export function requestConfirm(opts = {}) {
+function requestConfirm(opts = {}) {
   return new Promise((resolve) => {
     const host = document.createElement("div");
     document.body.appendChild(host);

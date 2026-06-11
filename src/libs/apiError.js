@@ -1,4 +1,4 @@
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor({ status = 0, message = 'Something went wrong', errors = null, requestId = null } = {}) {
     super(message);
     this.name = 'ApiError';

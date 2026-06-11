@@ -16,10 +16,10 @@ import {
   listRequestTypes,
   listSlaPolicies,
 } from "../../libs/api/servicedesk.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { formatDuration } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import DeskEntityModal from "./components/DeskEntityModal.jsx";
 
 const idOf = (row) => String(row?.id ?? row?._id ?? "");

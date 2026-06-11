@@ -56,4 +56,3 @@ export const DENSITY_OPTIONS = [
   { id: "compact", label: "Compact" },
 ];
 
-export const DEFAULT_DENSITY = "comfortable";

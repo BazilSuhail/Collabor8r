@@ -6,7 +6,7 @@ import Highlight from "./ui/Highlight.jsx";
 import Spinner from "./ui/Spinner.jsx";
 import { Icon } from "./ui/Icon.jsx";
 import { FINDER_STATIC } from "../metadata/finder.js";
-import { paths } from "../routes/paths.js";
+import { paths } from "../utils/paths.js";
 import { listIssues } from "../libs/api/issues.js";
 import { searchUsers } from "../libs/api/users.js";
 

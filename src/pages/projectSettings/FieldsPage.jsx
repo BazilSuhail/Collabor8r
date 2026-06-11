@@ -9,7 +9,7 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { emptyCopy } from "../../metadata/empty.js";
 import { listConfig, updateConfig } from "../../libs/api/config.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 import ConfigTable from "./components/ConfigTable.jsx";
 import ConfigFormModal, { SEG_SINGULAR, configApi } from "./components/ConfigFormModal.jsx";

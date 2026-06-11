@@ -49,20 +49,6 @@ export function useSidebar() {
   }, [mini]);
   return { mini, setMini, toggle: useCallback(() => setMini((m) => !m), []) };
 }
-export function useDrawer() {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    document.documentElement.classList.toggle("side-open", open);
-    if (!open) return;
-    const esc = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
-  }, [open]);
-  return { open, setOpen, toggle: useCallback(() => setOpen((o) => !o), []) };
-}
-
 export function useDensity() {
   const [density, setDensity] = useState(() =>
     read("hearth:density", "comfortable") === "compact" ? "compact" : "comfortable",

@@ -5,7 +5,7 @@ import Badge from "../../../components/ui/Badge.jsx";
 import Skeleton from "../../../components/ui/Skeleton.jsx";
 import { listSubmissions } from "../../../libs/api/forms.js";
 import { formatDateTime } from "../../../utils/format.js";
-import { usePaged } from "../../../utils/usePaged.js";
+import { usePaged } from "../../../hooks/usePaged.js";
 import Button from "../../../components/ui/Button.jsx";
 
 const fetchSubmissions = ({ pid, formId, ...p }) => listSubmissions(pid, formId, p);

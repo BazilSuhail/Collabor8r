@@ -4,7 +4,7 @@ import { gsap, scaled, useEntry } from "../../utils/motion.js";
 const R = 52;
 const C = 2 * Math.PI * R;
 // Series order from the chart tokens: ember, iris, spruce, saffron, ink, faint (the shell tone name for faint is muted).
-export const DONUT_TONES = ["ember", "iris", "spruce", "saffron", "ink", "muted"];
+const DONUT_TONES = ["ember", "iris", "spruce", "saffron", "ink", "muted"];
 
 // parts: [{ label, value }]. Colours follow DONUT_TONES in order.
 export default function DonutChart({ label, parts = [], centerValue, centerLabel, format = String }) {

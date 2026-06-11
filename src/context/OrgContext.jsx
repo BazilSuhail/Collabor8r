@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { listOrgs } from '../libs/api/orgs.js';
 import { can as canFor } from '../utils/permissions.js';
-import { useResource } from '../utils/useResource.js';
+import { useResource } from '../hooks/useResource.js';
 import { useAuth } from './AuthContext.jsx';
 
 const OrgContext = createContext(null);

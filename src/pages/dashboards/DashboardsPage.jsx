@@ -16,7 +16,7 @@ import { useConfirm } from "../../components/ui/ConfirmDialog.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { listDashboards, createDashboard, updateDashboard, deleteDashboard } from "../../libs/api/reports.js";
 

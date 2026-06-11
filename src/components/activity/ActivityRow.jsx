@@ -3,7 +3,7 @@ import { Icon } from "../ui/Icon.jsx";
 import { cn } from "../../utils/cn.js";
 import { formatDateTime, relativeTime } from "../../utils/format.js";
 import { activityParts, activityText } from "../../utils/activityRows.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 
 const KIND_ICON = {
   issueCreated: "plus",

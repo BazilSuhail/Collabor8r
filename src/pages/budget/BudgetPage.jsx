@@ -14,8 +14,8 @@ import { budgetSummary, deleteBudgetLine, listActuals } from "../../libs/api/pla
 import { EMPTY } from "../../metadata/empty.js";
 import { formatDate, formatMoney } from "../../utils/format.js";
 import { bindLift, cardRise, countUp, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import ActualModal from "./components/ActualModal.jsx";
 import BudgetLineModal from "./components/BudgetLineModal.jsx";
 

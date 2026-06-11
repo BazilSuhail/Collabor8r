@@ -28,13 +28,13 @@ import {
   updateOrgMember,
 } from "../../libs/api/orgs.js";
 import { listOrgProjects } from "../../libs/api/projects.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { bindLift, cardRise, fadeUp, gsap, useViewEntry } from "../../utils/motion.js";
 import { can } from "../../utils/permissions.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
 
 // The server answers 409 when the last owner would be demoted or removed.
 const lastOwnerError = (err) => (err.status === 409 ? "An org needs at least one owner" : err.message);

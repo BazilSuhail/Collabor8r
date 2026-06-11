@@ -13,7 +13,7 @@ import { deleteWebhook, listWebhooks, testWebhook, updateWebhook } from "../../l
 import { emptyCopy } from "../../metadata/empty.js";
 import { relativeTime } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import DeliveriesDrawer from "./components/DeliveriesDrawer.jsx";
 import IntegrationsTabs from "./components/IntegrationsTabs.jsx";
 import WebhookFormModal from "./components/WebhookFormModal.jsx";

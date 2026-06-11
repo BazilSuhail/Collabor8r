@@ -16,7 +16,7 @@ import { emptyCopy } from "../../metadata/empty.js";
 import { listComponents, listLabels } from "../../libs/api/config.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { cn } from "../../utils/cn.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 import ConfigFormModal, { SEG_SINGULAR, configApi } from "./components/ConfigFormModal.jsx";
 import { SWATCH } from "./components/ConfigTable.jsx";

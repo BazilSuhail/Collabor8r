@@ -1,7 +1,7 @@
 import { BRAND } from "./brand.js";
 
 // One entry per Page view (`data-view`). `title` is the document title base, `crumb` the header crumb.
-export const PAGES = {
+const PAGES = {
   login: { title: "Sign in", crumb: "Sign in" },
   register: { title: "Create account", crumb: "Create account" },
   "org-invite": { title: "Organization invite", crumb: "Invite" },

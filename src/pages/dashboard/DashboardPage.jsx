@@ -19,7 +19,7 @@ import { listGoals } from "../../libs/api/reports.js";
 import { cn } from "../../utils/cn.js";
 import { formatDuration } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, tileRise, useEntry, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 
 const VIEW = "dashboard";
 const DAY_MS = 86400000;

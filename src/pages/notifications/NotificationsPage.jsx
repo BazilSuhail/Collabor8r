@@ -2,9 +2,9 @@
 import { useRef, useState } from "react";
 import { listNotifications, markAllRead, markRead } from "../../libs/api/notifications.js";
 import { listOrgProjects, listPersonalProjects } from "../../libs/api/projects.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { useShell } from "../../context/ShellContext.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { useViewEntry, useEntry, fadeUp } from "../../utils/motion.js";

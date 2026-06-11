@@ -15,7 +15,7 @@ import { useProject } from "../../context/ProjectContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { getWorkflow, publishWorkflow, updateWorkflow } from "../../libs/api/config.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import ProjectSettingsNav from "./components/ProjectSettingsNav.jsx";
 import StatusList, { CATEGORY_OPTIONS, cleanStatuses, newId } from "./components/StatusList.jsx";
 import TransitionEditor, { cleanTransitions } from "./components/TransitionEditor.jsx";

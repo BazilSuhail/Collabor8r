@@ -71,6 +71,3 @@ export const PERMISSION_GROUPS = [
   },
 ];
 
-const LABELS = new Map(PERMISSION_GROUPS.flatMap((g) => g.items.map((i) => [i.key, i.label])));
-
-export const permissionLabel = (key) => LABELS.get(key) ?? key;

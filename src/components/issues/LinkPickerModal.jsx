@@ -5,8 +5,8 @@ import EmptyState from "../ui/EmptyState.jsx";
 import Input from "../ui/Input.jsx";
 import Select from "../ui/Select.jsx";
 import { createLink, listIssues } from "../../libs/api/issues.js";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { cn } from "../../utils/cn.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);

@@ -9,8 +9,8 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { createAnnouncement, deleteAnnouncement, listAnnouncements } from "../../libs/api/announcements.js";
 import { PROJECT_ROLE_ORDER } from "../../utils/permissions.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import { clearOverviewCache } from "../projects/ProjectOverviewPage.jsx";
 
 const BODY_MAX = 2000;

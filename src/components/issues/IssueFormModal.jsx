@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../../context/ToastContext.jsx";
 import { createIssue, updateIssue } from "../../libs/api/issues.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import JerryButton from "../ai/JerryButton.jsx";
 import FormModal from "../ui/FormModal.jsx";
 import EmptyState from "../ui/EmptyState.jsx";

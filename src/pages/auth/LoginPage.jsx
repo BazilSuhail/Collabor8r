@@ -6,7 +6,7 @@ import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import { toFieldErrors } from "../../utils/formErrors.js";
 import Button from "../../components/ui/Button.jsx";
 import Input from "../../components/ui/Input.jsx";
-import { Icon } from "../../components/ui/Icon.jsx";
+import { AuthHeader, FormAlert, GoogleBlock, Perks, fieldError, messageOr, withIcon } from "../../components/auth/AuthParts.jsx";
 
 const DEFAULT_TARGET = "/dashboard";
 
@@ -21,8 +21,8 @@ function targetFrom(from) {
 function loginMessage(err) {
   if (err?.status === 401) return "Invalid email or password.";
   if (err?.status === 403) return "This account is not active.";
-  if (err?.status === 429) return err.message || "Too many attempts. Try again in a few minutes.";
-  return err?.message || "Could not sign you in. Try again.";
+  if (err?.status === 429) return messageOr(err.message, "Too many attempts. Try again in a few minutes.");
+  return messageOr(err?.message, "Could not sign you in. Try again.");
 }
 
 export default function LoginPage() {
@@ -61,9 +61,9 @@ export default function LoginPage() {
       if (err?.status === 422) {
         const map = toFieldErrors(err.errors);
         setFieldErrors(map);
-        if (!Object.keys(map).length) setFormError("Check your email and password.");
+        if (!Object.keys(map).length) setFormError({ message: "Check your email and password." });
       } else {
-        setFormError(loginMessage(err));
+        setFormError({ status: err?.status, message: loginMessage(err) });
       }
     } finally {
       setPending(false);
@@ -71,41 +71,48 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid gap-[18px]">
+    <div className="grid gap-[22px] [@media(max-height:760px)]:gap-[14px]">
+      <AuthHeader icon="login" title="Sign in" subtitle="Use your Collabor8r email and password." />
+      <Perks
+        items={[
+          ["kanban", "Boards, backlog and sprints for every project"],
+          ["wiki", "Comments, attachments and wiki in one place"],
+          ["shield", "Roles that control who can change what"],
+        ]}
+      />
 
-      <header data-enter className="grid gap-[10px]">
-        <span className="grid place-items-center flex-none w-[34px] h-[34px] rounded-ctl bg-well text-muted">
-          <Icon name="lock" />
-        </span>
-        <h1 className="[font:600_22px_var(--display)] tracking-[-0.015em] text-text">Sign in</h1>
-        <p className="text-muted text-[14px]">Use your Collabor8r email and password.</p>
-      </header>
-
-      <form noValidate onSubmit={submit} className="grid gap-[14px]" data-enter>
+      <form
+        noValidate
+        onSubmit={submit}
+        onChange={() => setFormError(null)}
+        className="grid gap-[14px] [@media(max-height:760px)]:gap-[10px]"
+        data-enter
+      >
         <Input
-          label="Email"
+          label={withIcon("mail", "Email")}
           type="email"
           name="email"
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          error={fieldErrors.email}
+          error={fieldError(fieldErrors.email)}
           hint="Use the address you registered with."
           required
         />
 
+        {/* Eye button centred on the input (18px label + 6px gap + 44px input), so hint and error lines do not move it. */}
         <div className="relative">
           <Input
-            label="Password"
+            label={withIcon("lock", "Password")}
             type={reveal ? "text" : "password"}
             name="password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            error={fieldErrors.password}
+            error={fieldError(fieldErrors.password)}
             hint="Enter the password you set for this account."
             required
-            className="pr-[48px]"
+            className="[&>label]:leading-[18px] [&_input]:pr-[48px]"
           />
           <Button
             iconOnly
@@ -115,18 +122,18 @@ export default function LoginPage() {
             pressed={reveal}
             aria-label={reveal ? "Hide password" : "Show password"}
             onClick={() => setReveal((r) => !r)}
-            className="absolute right-[8px] bottom-[8px]"
+            className="absolute right-[6px] top-[46px] -translate-y-1/2"
           />
         </div>
 
-        <p role="alert" className="text-bad text-[13px] font-semibold empty:hidden">
-          {formError ?? ""}
-        </p>
+        <FormAlert error={formError} />
 
         <Button type="submit" variant="ember" loading={pending} className="w-full justify-center">
           Sign in
         </Button>
       </form>
+
+      <GoogleBlock label="Sign in with Google" />
 
       <p data-enter className="text-center text-muted text-[14px]">
         New to Collabor8r?{" "}

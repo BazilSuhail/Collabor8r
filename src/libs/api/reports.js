@@ -22,7 +22,6 @@ export const deleteDashboard = (pid, dashboardId) => api.delete(`${D(pid)}/${das
 
 export const listGoals = (pid, params) => api.get(G(pid), { params });
 export const createGoal = (pid, body) => api.post(G(pid), body);
-export const getGoal = (pid, goalId) => api.get(`${G(pid)}/${goalId}`);
 export const updateGoal = (pid, goalId, body) => api.patch(`${G(pid)}/${goalId}`, body);
 export const deleteGoal = (pid, goalId) => api.delete(`${G(pid)}/${goalId}`);
 export const recordProgress = (pid, goalId, body) => api.post(`${G(pid)}/${goalId}/progress`, body);

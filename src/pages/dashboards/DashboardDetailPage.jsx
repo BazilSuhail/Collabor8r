@@ -16,8 +16,8 @@ import Switch from "../../components/ui/Switch.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { formatNumber } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, flip, useViewEntry } from "../../utils/motion.js";
 import {

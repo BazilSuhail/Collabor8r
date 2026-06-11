@@ -14,10 +14,10 @@ import Skeleton from "../../components/ui/Skeleton.jsx";
 import Switch from "../../components/ui/Switch.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { createForm, getForm, updateForm } from "../../libs/api/forms.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { bindLift, fadeUp, flip, useViewEntry } from "../../utils/motion.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { useResource } from "../../utils/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
 import FieldEditor from "./components/FieldEditor.jsx";
 import FormRenderer from "./components/FormRenderer.jsx";
 

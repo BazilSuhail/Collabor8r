@@ -10,7 +10,7 @@ import { listReleases, listSprints } from "../../libs/api/boards.js";
 import { myIssues } from "../../libs/api/myWork.js";
 import { cn } from "../../utils/cn.js";
 import { bindLift, cardRise, fadeUp, popIn, useEntry, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import AgendaList from "./components/AgendaList.jsx";
 import MonthGrid, { KIND, dayKey } from "./components/MonthGrid.jsx";
 

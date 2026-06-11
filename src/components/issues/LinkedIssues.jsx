@@ -7,9 +7,9 @@ import EmptyState from "../ui/EmptyState.jsx";
 import Skeleton from "../ui/Skeleton.jsx";
 import LinkPickerModal from "./LinkPickerModal.jsx";
 import { deleteLink, listLinks } from "../../libs/api/issues.js";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { paths } from "../../routes/paths.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { paths } from "../../utils/paths.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);
 

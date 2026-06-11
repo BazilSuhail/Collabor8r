@@ -6,7 +6,7 @@ export const prefersReduced = () =>
   typeof matchMedia !== "undefined" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (prefersReduced()) gsap.globalTimeline.timeScale(200);
-export { gsap, ScrollTrigger };
+export { gsap };
 export const scaled = (n) => (prefersReduced() ? 0 : n);
 export function cardRise(els, { y = 34, stagger = 0.07, delay = 0 } = {}) {
   if (!els || !els.length) return gsap.timeline();
@@ -59,25 +59,6 @@ export function popIn(els, { from = 0.6, delay = 0, stagger = 0.05 } = {}) {
       stagger,
       overwrite: "auto",
       clearProps: "transform,opacity",
-    },
-  );
-}
-export function flash(el) {
-  if (!el) return;
-  el.classList.remove("is-flash");
-  void el.offsetWidth;
-  el.classList.add("is-flash");
-  if (prefersReduced()) return;
-  gsap.fromTo(
-    el,
-    { y: -4, scale: 1.06 },
-    {
-      y: 0,
-      scale: 1,
-      duration: 0.55,
-      ease: "back.out(2.4)",
-      overwrite: "auto",
-      clearProps: "transform",
     },
   );
 }
@@ -201,10 +182,6 @@ export function press(el) {
     { scale: 0.72 },
     { scale: 1, duration: 0.55, ease: "back.out(3)", overwrite: true },
   );
-}
-export function settle(el) {
-  if (!el) return;
-  gsap.set([el, ...el.querySelectorAll("*")], { clearProps: "all" });
 }
 export function flip(root, mutate) {
   if (!root) return mutate();

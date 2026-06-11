@@ -15,10 +15,10 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { deleteSprint, getBacklog, listBoards, listSprints, rankIssue, startSprint } from "../../libs/api/boards.js";
 import { listIssues } from "../../libs/api/issues.js";
 import { emptyCopy } from "../../metadata/empty.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { formatDate } from "../../utils/format.js";
 import { bindLift, cardRise, fadeUp, flip, gsap, prefersReduced, scaled, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import CompleteSprintModal from "./components/CompleteSprintModal.jsx";
 import SprintPanel from "./components/SprintPanel.jsx";
 

@@ -364,7 +364,6 @@ const GLYPHS = {
 
 // Read-only key list, so data mappers (utils/issueVisuals.js) can check a
 // server icon string against the one icon source without importing glyphs.
-export const GLYPH_NAMES = Object.freeze(Object.keys(GLYPHS));
 
 export function hasGlyph(name) {
   return typeof name === "string" && Object.hasOwn(GLYPHS, name);

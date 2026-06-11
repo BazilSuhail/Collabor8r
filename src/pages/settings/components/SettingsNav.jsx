@@ -1,6 +1,6 @@
 // feat(pages/settings/components/SettingsNav): settings sidebar that switches sections by route, becoming a horizontal tab strip on narrow screens.
 import { NavLink } from "react-router-dom";
-import { paths } from "../../../routes/paths.js";
+import { paths } from "../../../utils/paths.js";
 import { Icon } from "../../../components/ui/Icon.jsx";
 import { cn } from "../../../utils/cn.js";
 import Button from "../../../components/ui/Button.jsx";

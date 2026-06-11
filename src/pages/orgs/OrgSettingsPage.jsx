@@ -15,12 +15,12 @@ import GroupFormModal from "../../components/orgs/GroupFormModal.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { archiveOrg, createGroup, deleteGroup, getOrg, listGroups, updateGroup, updateOrg } from "../../libs/api/orgs.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { bindLift, cardRise, fadeUp, gsap, useViewEntry } from "../../utils/motion.js";
 import { can } from "../../utils/permissions.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
 
 const TABS = [
   { value: "general", label: "General" },

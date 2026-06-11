@@ -1,6 +1,6 @@
 import { getHistory } from "../../libs/api/issues.js";
 import { relativeTime } from "../../utils/format.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { usePaged } from "../../hooks/usePaged.js";
 import EmptyState from "../ui/EmptyState.jsx";
 import { Icon } from "../ui/Icon.jsx";
 import Skeleton from "../ui/Skeleton.jsx";

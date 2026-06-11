@@ -1,4 +1,4 @@
-import { paths } from "../routes/paths.js";
+import { paths } from "../utils/paths.js";
 
 // Static Finder entries. `to` is a path builder (no project id); `action` is handled by the Finder.
 export const FINDER_STATIC = [

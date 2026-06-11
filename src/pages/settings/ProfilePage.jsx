@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { getMe, updateMe } from "../../libs/api/users.js";
 import { useAuth } from "../../context/AuthContext.jsx";
-import { useResource } from "../../utils/useResource.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useResource } from "../../hooks/useResource.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { useViewEntry, fadeUp } from "../../utils/motion.js";
 import PageHead from "../../components/layout/PageHead.jsx";
 import Avatar from "../../components/ui/Avatar.jsx";

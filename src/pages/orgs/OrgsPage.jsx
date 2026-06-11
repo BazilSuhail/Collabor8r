@@ -14,11 +14,11 @@ import OrgFormModal from "../../components/orgs/OrgFormModal.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { createOrg, requestOrgJoin } from "../../libs/api/orgs.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { gsap, bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 import { can } from "../../utils/permissions.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useMutation } from "../../hooks/useMutation.js";
 
 export default function OrgsPage() {
   const { orgs, orgId, status, error, reload, setOrgId } = useOrg();

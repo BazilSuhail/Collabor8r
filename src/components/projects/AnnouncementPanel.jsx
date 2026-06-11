@@ -12,8 +12,8 @@ import { createAnnouncement, deleteAnnouncement, listAnnouncements } from "../..
 import { listActivity } from "../../libs/api/projects.js";
 import { relativeTime } from "../../utils/format.js";
 import { PROJECT_ROLE_ORDER } from "../../utils/permissions.js";
-import { useMutation } from "../../utils/useMutation.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useMutation } from "../../hooks/useMutation.js";
+import { usePaged } from "../../hooks/usePaged.js";
 
 const BODY_MAX = 2000;
 const REASON_MAX = 200;

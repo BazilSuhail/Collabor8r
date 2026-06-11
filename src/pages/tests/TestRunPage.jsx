@@ -11,10 +11,10 @@ import Skeleton from "../../components/ui/Skeleton.jsx";
 import { useProject } from "../../context/ProjectContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { completeTestRun, getTestRun, listResults, listTestCases, upsertResult } from "../../libs/api/tests.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { bindLift, fadeUp, press, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
-import { usePaged } from "../../utils/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
 
 const withIds = (res) => ({ ...res, data: res.data.map((r) => ({ ...r, id: r.id ?? r._id })) });
 const fetchCases = ({ pid, ...p }) => listTestCases(pid, p).then(withIds);

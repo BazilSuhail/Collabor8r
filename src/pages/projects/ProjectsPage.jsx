@@ -13,12 +13,12 @@ import ProjectFormModal from "../../components/projects/ProjectFormModal.jsx";
 import { useOrg } from "../../context/OrgContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { createOrgProject, createPersonalProject, listOrgProjects, listPersonalProjects } from "../../libs/api/projects.js";
-import { paths } from "../../routes/paths.js";
+import { paths } from "../../utils/paths.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { bindLift, cardRise, fadeUp, gsap, useViewEntry } from "../../utils/motion.js";
 import { can } from "../../utils/permissions.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
 
 const SCOPES = [
   { value: "org", label: "Organization" },

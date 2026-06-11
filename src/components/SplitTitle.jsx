@@ -1,10 +1,10 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { gsap, prefersReduced } from "../utils/motion.js";
-export const SPLIT = {
+const SPLIT = {
   from: { yPercent: 115, rotation: 6 },
   to: { yPercent: 0, rotation: 0, duration: 0.85, ease: "power4.out", stagger: 0.022, clearProps: "transform" }
 };
-export function revealChars(el, delay = 0) {
+function revealChars(el, delay = 0) {
   if (!el) return null;
   const chars = el.querySelectorAll(".ch");
   if (!chars.length) return null;

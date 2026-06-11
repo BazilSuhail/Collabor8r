@@ -1,7 +1,7 @@
 // feat(pages/settings/components/TokenList): list personal API tokens, create one with its scopes and show it once, and revoke tokens.
 import { useState } from "react";
 import { createToken, listTokens, revokeToken } from "../../../libs/api/users.js";
-import { useResource } from "../../../utils/useResource.js";
+import { useResource } from "../../../hooks/useResource.js";
 import { useToast } from "../../../context/ToastContext.jsx";
 import { relativeTime } from "../../../utils/format.js";
 import { TOKEN_SCOPES } from "../../../metadata/settings.js";

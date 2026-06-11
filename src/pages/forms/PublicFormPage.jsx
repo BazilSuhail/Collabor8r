@@ -8,7 +8,7 @@ import { Icon } from "../../components/ui/Icon.jsx";
 import Illustration from "../../components/ui/Illustration.jsx";
 import { getPublicForm, submitPublicForm } from "../../libs/api/forms.js";
 import { bindLift, fadeUp, useViewEntry } from "../../utils/motion.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import FormRenderer from "./components/FormRenderer.jsx";
 
 const isEmpty = (v) => v === undefined || v === null || v === "" || v === false || (Array.isArray(v) && v.length === 0);

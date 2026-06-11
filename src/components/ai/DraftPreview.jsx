@@ -3,7 +3,7 @@ import Button from "../ui/Button.jsx";
 import EmptyState from "../ui/EmptyState.jsx";
 import Spinner from "../ui/Spinner.jsx";
 import MarkdownView from "../wiki/MarkdownView.jsx";
-import { useMutation } from "../../utils/useMutation.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { acceptDraft, discardDraft } from "../../libs/api/ai.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);

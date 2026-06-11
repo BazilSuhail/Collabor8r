@@ -6,7 +6,7 @@ import Button from "../../../components/ui/Button.jsx";
 import Dropdown from "../../../components/ui/Dropdown.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
 import { Icon } from "../../../components/ui/Icon.jsx";
-import { paths } from "../../../routes/paths.js";
+import { paths } from "../../../utils/paths.js";
 import { cn } from "../../../utils/cn.js";
 import { priorityIcon, priorityTone, statusTone, typeIcon } from "../../../utils/issueVisuals.js";
 

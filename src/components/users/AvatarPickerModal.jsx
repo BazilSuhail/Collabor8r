@@ -3,7 +3,7 @@ import SideModal from "../ui/SideModal.jsx";
 import Button from "../ui/Button.jsx";
 import { Icon } from "../ui/Icon.jsx";
 import { updateMe } from "../../libs/api/users.js";
-import { useMutation } from "../../utils/useMutation.js";
+import { useMutation } from "../../hooks/useMutation.js";
 import { AVATAR_KEYS, avatarPath } from "../../utils/media.js";
 
 const saveAvatar = (body) => updateMe(body).then(() => true);

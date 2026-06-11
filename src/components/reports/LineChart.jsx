@@ -1,10 +1,10 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { gsap, prefersReduced, scaled } from "../../utils/motion.js";
 
-export const PAD = { l: 44, r: 12, t: 12, b: 26 };
+const PAD = { l: 44, r: 12, t: 12, b: 26 };
 
 // Rounds a maximum up to a readable axis top.
-export function niceMax(v) {
+function niceMax(v) {
   if (v <= 0) return 1;
   const p = 10 ** Math.floor(Math.log10(v));
   const n = v / p;

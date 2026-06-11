@@ -10,8 +10,8 @@ import UsageMeter from "../../components/ai/UsageMeter.jsx";
 import { listDrafts, usage } from "../../libs/api/ai.js";
 import { emptyCopy } from "../../metadata/empty.js";
 import { relativeTime } from "../../utils/format.js";
-import { usePaged } from "../../utils/usePaged.js";
-import { useResource } from "../../utils/useResource.js";
+import { usePaged } from "../../hooks/usePaged.js";
+import { useResource } from "../../hooks/useResource.js";
 import { bindLift, cardRise, fadeUp, useViewEntry } from "../../utils/motion.js";
 
 const idOf = (item) => String(item?.id ?? item?._id);

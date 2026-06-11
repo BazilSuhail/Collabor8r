@@ -59,10 +59,6 @@ const popupSlot = {
 
 const PopoverContext = createContext(popupSlot);
 
-export function PopoverProvider({ children }) {
-  return <PopoverContext.Provider value={popupSlot}>{children}</PopoverContext.Provider>;
-}
-
 export function usePopoverSlot() {
   return useContext(PopoverContext);
 }

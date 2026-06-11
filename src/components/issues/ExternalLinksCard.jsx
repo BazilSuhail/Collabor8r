@@ -7,7 +7,7 @@ import {
   listExternalLinks,
   listIntegrations,
 } from "../../libs/api/automation.js";
-import { useResource } from "../../utils/useResource.js";
+import { useResource } from "../../hooks/useResource.js";
 import Button from "../ui/Button.jsx";
 import EmptyState from "../ui/EmptyState.jsx";
 import FormModal from "../ui/FormModal.jsx";
